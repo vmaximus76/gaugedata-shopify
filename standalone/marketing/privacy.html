@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy Policy — GaugeData</title>
+<meta name="description" content="How GaugeData collects, uses, keeps, and removes data for Shopify merchants." />
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root { --blue:#4f6bb3; --ink:#1f2330; --muted:#5b6070; --line:#e6e7ec; --bg:#ffffff; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:'Open Sans',-apple-system,'Segoe UI',sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; }
+  a { color:var(--blue); }
+  header { border-bottom:1px solid var(--line); }
+  .bar { max-width:760px; margin:0 auto; padding:16px 24px; }
+  .bar img { height:30px; width:auto; display:block; }
+  main { max-width:760px; margin:0 auto; padding:48px 24px 72px; }
+  h1 { font-family:'Montserrat',sans-serif; font-size:30px; font-weight:700; letter-spacing:-0.01em; }
+  h2 { font-family:'Montserrat',sans-serif; font-size:19px; font-weight:700; margin:34px 0 10px; }
+  p { margin:12px 0; }
+  ul { margin:12px 0; padding-left:22px; }
+  li { margin:8px 0; }
+  .updated { color:var(--muted); font-size:14px; margin-top:6px; }
+  .back { display:inline-block; margin-top:40px; font-size:14px; }
+  footer { border-top:1px solid var(--line); padding:28px 24px; text-align:center; color:#6d7175; font-size:13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar"><a href="./index.html"><img src="./logo.svg" alt="GaugeData" /></a></div>
+</header>
+
+<main>
+  <h1>GaugeData Privacy Policy</h1>
+  <p class="updated">Last updated: September 3, 2026</p>
+
+  <p>GaugeData ("the app") provides real-time store performance insights and search visibility tools for Shopify merchants. This policy explains what information the app collects, how it is used, how long it is kept, and how it is removed.</p>
+
+  <h2>What we collect</h2>
+  <p><strong>Store connection information.</strong> When you install GaugeData, we store your shop's domain and a secure access credential that lets the app communicate with Shopify on your behalf. This credential is limited to the permissions the app actually needs to operate — it is not used to read your product, customer, or order records.</p>
+  <p><strong>Store performance signals.</strong> GaugeData records lightweight, event-level signals from your storefront — for example, that a page was viewed, an item was added to a cart, or a checkout was started — so the dashboard can show real-time activity and speed health. Each signal also carries a small amount of technical context: the page path or search term involved, the general device type and browser family (for example "Mobile · Safari"), the traffic source category (search, social, link, or direct), and a random per-browser identifier the storefront generates so the dashboard can count distinct visitors rather than raw clicks. <strong>GaugeData does not record or store visitors' IP addresses</strong>, and these signals do not include names, email addresses, physical addresses, or payment details.</p>
+  <p><strong>Billing records.</strong> If you subscribe to a paid plan, we store your subscription status and usage totals so charges can be calculated and reported to Shopify's Billing API.</p>
+
+  <h2>What we do not collect</h2>
+  <p>GaugeData does not collect or store customer-identifying information (names, emails, phone numbers, addresses, order contents) or visitors' IP addresses. The app has no need for this data to do its job, so it never asks for it. The random per-browser identifier described above is not linked to any personal information and cannot be used to contact or identify a shopper.</p>
+
+  <h2>How long we keep it</h2>
+  <p>Store connection information and performance signals are kept for as long as the app remains installed on your store, so the dashboard can show meaningful trends. When you uninstall GaugeData, Shopify notifies us automatically, and all data associated with your store — connection credentials, performance signals, and billing records — is permanently deleted from our systems.</p>
+
+  <h2>Your rights and Shopify's mandatory privacy webhooks</h2>
+  <p>GaugeData implements all three of Shopify's mandatory GDPR webhooks:</p>
+  <ul>
+    <li><strong><code>customers/data_request</code></strong> — Because GaugeData never stores customer-identifying data, there is no customer-level record to return; the request is acknowledged and logged.</li>
+    <li><strong><code>customers/redact</code></strong> — For the same reason, there is no customer-level record to erase; the request is acknowledged and logged.</li>
+    <li><strong><code>shop/redact</code></strong> — When a store's data must be erased (on uninstall, or on Shopify's redaction schedule), GaugeData permanently deletes every record tied to that store, including connection credentials and all recorded performance signals.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <p>If you have questions about this policy or how GaugeData handles your store's data, contact us at <a href="mailto:support@gaugedata.app">support@gaugedata.app</a>.</p>
+
+  <a class="back" href="./index.html">&larr; Back to GaugeData</a>
+</main>
+
+<footer>GaugeData &copy; 2026</footer>
+
+</body>
+</html>

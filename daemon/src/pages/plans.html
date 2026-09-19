@@ -1,0 +1,108 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plans — GaugeData</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--ground:#f5f7fb;--surface:#fff;--sunk:#eef1f8;--line:#dfe4f0;--ink:#1b2132;--ink-2:#525c73;--ink-3:#828b9f;
+  --accent:#4f6bb3;--accent-soft:#eaeffa;--accent-line:#c6d2ec;--violet:#aa68ab;
+  --good:#2a8f76;--good-soft:#e4f3ee;--shadow:0 1px 2px rgba(27,33,50,.05),0 10px 28px -14px rgba(27,33,50,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#141926;--surface:#1c2233;--sunk:#191f2e;--line:#2c3448;--ink:#e8ecf6;--ink-2:#a5aec6;--ink-3:#7c86a0;
+  --accent:#82a0e4;--accent-soft:#232c45;--accent-line:#37436a;--violet:#cb8ecb;
+  --good:#4bbb9c;--good-soft:#16302a;--shadow:0 1px 2px rgba(0,0,0,.32),0 10px 28px -14px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font-size:15px;line-height:1.6;
+  font-family:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:940px;margin:0 auto;padding:48px 22px 70px}
+.mark{font-family:"Montserrat",sans-serif;font-weight:800;font-size:17px;letter-spacing:-.02em;
+  text-decoration:none;display:inline-block;margin-bottom:34px}
+.mark .g{color:var(--accent)}.mark .d{color:var(--violet)}
+h1{font-family:"Montserrat",sans-serif;font-size:clamp(27px,4.6vw,36px);font-weight:800;
+  letter-spacing:-.025em;line-height:1.15;margin:0 0 10px}
+.sub{color:var(--ink-2);margin:0 0 34px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 24px 22px;box-shadow:var(--shadow)}
+.card.pick{border-color:var(--accent-line)}
+.pill{display:inline-block;font-family:"Montserrat",sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+  padding:3px 10px;border-radius:999px;margin-bottom:12px}
+h2{font-family:"Montserrat",sans-serif;font-size:19px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
+.who{color:var(--ink-3);font-size:13.5px;margin:0 0 16px}
+.price{font-family:"Montserrat",sans-serif;font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.per{font-size:14px;font-weight:600;color:var(--ink-3);font-family:"Open Sans",sans-serif}
+.trial{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;
+  border-radius:999px;background:var(--good-soft);color:var(--good);margin:12px 0 18px;font-family:"Montserrat",sans-serif}
+ul{list-style:none;margin:0 0 22px;padding:0}
+li{position:relative;padding-left:25px;margin-bottom:9px;font-size:14px;color:var(--ink-2)}
+li:before{content:"";position:absolute;left:3px;top:8px;width:9px;height:5px;
+  border-left:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(-45deg)}
+li b{color:var(--ink);font-weight:700}
+.go{display:block;text-align:center;text-decoration:none;font-family:"Montserrat",sans-serif;
+  font-weight:700;font-size:15px;padding:12px 16px;border-radius:10px;
+  border:1px solid var(--accent);background:var(--accent);color:#fff}
+.go.q{background:var(--surface);color:var(--accent)}
+.note{font-size:13px;color:var(--ink-3);margin-top:34px;text-align:center}
+.note a{color:var(--accent)}
+</style>
+
+<div class="page">
+  <a class="mark" href="/scan"><span class="g">Gauge</span><span class="d">Data</span></a>
+
+  <h1>One price for your store.</h1>
+  <p class="sub">Everything's in every plan. The only difference is how many stores you run.
+  Three days free to start, and you can stop whenever you like.</p>
+
+  <div class="grid">
+    <div class="card pick">
+      <span class="pill">Most stores</span>
+      <h2>One store</h2>
+      <p class="who">You run one website.</p>
+      <div class="price">$39<span class="per"> a month</span></div>
+      <span class="trial">3 days free</span>
+      <ul>
+        <li>We read your store the way a search engine does, and tell you what it can't work out</li>
+        <li><b>We fill in what's missing</b> — the name, the prices, the stock — on every page</li>
+        <li><b>See who's on your store</b> as it happens, and what they're looking at</li>
+        <li><b>Connect your store</b> so we make the changes you approve, not just point at them</li>
+        <li><b>Live discount</b> — a real code your till honours, live in seconds</li>
+        <li>No price is ever published that your page doesn't show</li>
+      </ul>
+      <a class="go" href="/subscribe?plan=one">Start with one store</a>
+    </div>
+
+    <div class="card">
+      <h2>Several stores</h2>
+      <p class="who">You run more than one, or a couple for other people.</p>
+      <div class="price">$79<span class="per"> a month</span></div>
+      <span class="trial">3 days free</span>
+      <ul>
+        <li><b>Everything in the one-store plan</b>, nothing held back</li>
+        <li>Up to 5 stores on one login</li>
+        <li>Switch between them without signing out</li>
+      </ul>
+      <a class="go q" href="/subscribe?plan=many">Start with several</a>
+    </div>
+
+    <div class="card">
+      <h2>Agency</h2>
+      <p class="who">You look after stores for clients, or run a whole portfolio.</p>
+      <div class="price">$199<span class="per"> a month</span></div>
+      <span class="trial">3 days free</span>
+      <ul>
+        <li><b>Everything in the several-stores plan</b>, nothing held back</li>
+        <li>Up to 25 stores on one login</li>
+        <li>One login, every client's line and live view</li>
+      </ul>
+      <a class="go q" href="/subscribe?plan=agency">Start with 25</a>
+    </div>
+  </div>
+
+  <p class="note">Not ready? <a href="/scan">Check any store for free</a> — no account, nothing installed.<br>
+  Already paying? <a href="/app">Sign in</a>.</p>
+  <p class="note"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+</div>

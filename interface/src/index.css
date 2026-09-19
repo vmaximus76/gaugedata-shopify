@@ -1,0 +1,153 @@
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Typography injection: Montserrat for titles/headings, Open Sans for body
+   text. --p-font-family-sans is Polaris's base token, so setting it here
+   covers body text everywhere; the heading override below then wins on
+   specificity for anything Polaris renders with a heading Text variant. */
+:root {
+  --p-font-family-sans: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+[class*="Polaris-Text--heading"] {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Polaris's header actions block (Show tips again / Export Report) defaults
+   to align-self: flex-start, top-aligning it against the title row instead
+   of centering it. That's invisible at the default ~28px title height, but
+   scaling the logo up in titleMetadata exposes it as a visible top/center
+   mismatch -- override so the actions stay centered against whatever height
+   the title-slot content actually is. */
+.Polaris-Page-Header__RightAlign {
+  align-self: center;
+}
+
+/* No Polaris page title -- the app opens straight into the metric row, so
+   trim the default top padding that would otherwise leave a dead band under
+   the admin bar. */
+.Polaris-Page {
+  padding-top: 2px;
+}
+
+/* Polaris's own mobile padding leaves content sitting right against the
+   phone's screen edge -- give it some breathing room on narrow viewports. */
+@media (max-width: 490px) {
+  .Polaris-Page {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
+/* Header row: brand logo + tagline. Fixed sizes overlapped and crowded the
+   edges on phone widths, so both scale down smoothly instead of clipping. */
+.gd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 4vw, 24px);
+  margin-bottom: 14px;
+}
+
+.gd-tagline {
+  margin: 0;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 600;
+  font-size: clamp(14px, 2.6vw, 18px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  max-width: 520px;
+}
+
+.gd-logo {
+  height: clamp(20px, 7vw, 32px);
+  width: auto;
+  flex: 0 0 auto;
+}
+
+/* Live traffic canvas -- light and native to Shopify Admin, not the dark
+   #111213 treatment originally specced (rejected earlier as "too dark to
+   sit in Shopify"). */
+.gd-traffic-canvas {
+  position: relative;
+  height: 90px;
+  border: 1px solid var(--p-color-border-secondary, #e3e3e3);
+  border-radius: var(--p-border-radius-200, 8px);
+  background: var(--p-color-bg-surface-secondary, #f6f6f7);
+  overflow: hidden;
+}
+
+.gd-pulse-dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--p-color-bg-fill-success, #0a7c5e);
+  animation: gd-pulse 2.1s ease-out infinite;
+}
+
+@keyframes gd-pulse {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  70% { transform: scale(2.4); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-pulse-dot { animation: none; }
+}
+
+/* App Bridge lifts <ui-nav-menu> into the Admin sidebar; hide the raw
+   fallback links when running outside Admin (preview / local dev). */
+ui-nav-menu { display: none; }
+
+/* inline live pulse dot for the activity strip */
+.gd-pulse-dot-inline { animation: gd-pulse 1.6s ease-in-out infinite; }
+@keyframes gd-pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+@media (prefers-reduced-motion: reduce) { .gd-pulse-dot-inline { animation: none; } }
+
+/* Guided tour (driver.js) — match the app's palette. */
+.driver-popover.gd-tour {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(20, 18, 32, 0.28);
+  padding: 16px 18px;
+  max-width: 320px;
+}
+.driver-popover.gd-tour .driver-popover-title {
+  font-family: 'Montserrat', -apple-system, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #1f2330;
+}
+.driver-popover.gd-tour .driver-popover-description {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #5b6070;
+  margin-top: 6px;
+}
+.driver-popover.gd-tour .driver-popover-progress-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8c9196;
+}
+.driver-popover.gd-tour .driver-popover-navigation-btns button {
+  background: #4f6bb3;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  text-shadow: none;
+}
+.driver-popover.gd-tour .driver-popover-navigation-btns button.driver-popover-prev-btn {
+  background: #eef0f4;
+  color: #43474d;
+}
+.driver-popover.gd-tour .driver-popover-close-btn { color: #8c9196; }

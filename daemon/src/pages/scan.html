@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is your store showing up? — GaugeData</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta name="description" content="Free check: see what search engines can and can't work out about your store. No account, nothing to install.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#f5f7fb;--card:#fff;--sunk:#eef1f8;--line:#dfe4f0;
+  --ink:#1b2132;--ink-2:#525c73;--ink-3:#828b9f;
+  --blue:#4f6bb3;--blue-soft:#eaeffa;--violet:#aa68ab;--violet-soft:#f6ecf6;
+  --mark:#ff004f;--mark-soft:#ffe9ef;--good:#2a8f76;--good-soft:#e4f3ee;
+  --shadow:0 1px 2px rgba(27,33,50,.05),0 10px 28px -14px rgba(27,33,50,.22);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;
+  font-family:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.wrap{max-width:720px;margin:0 auto;padding:34px 22px 80px}
+header{display:flex;justify-content:center;margin-bottom:44px}
+.logo{height:34px;width:auto}
+h1{font-size:clamp(24px,4.4vw,32px);line-height:1.16;letter-spacing:-.03em;margin:0 0 14px;
+  max-width:22ch;text-wrap:pretty}
+.lead{font-size:18px;color:var(--ink-2);margin:0 0 30px;max-width:54ch}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:250px;font:inherit;font-size:17px;padding:14px 16px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+button{font:inherit;font-size:16px;font-weight:600;padding:14px 24px;border-radius:10px;border:none;
+  background:var(--blue);color:#fff;cursor:pointer}
+button:hover{filter:brightness(1.07)} button:disabled{opacity:.6;cursor:default;filter:none}
+.small{font-size:13.5px;color:var(--ink-3);margin-top:12px}
+#out{margin-top:38px}
+.sum{display:flex;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;
+  overflow:hidden;margin-bottom:22px;flex-wrap:wrap}
+.sum div{background:var(--card);padding:13px 16px;flex:1;min-width:120px}
+.sum .k{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.sum .v{font-size:21px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);
+  border-radius:10px;padding:16px 18px;margin-bottom:11px}
+.card.costly{border-left-color:var(--mark)} .card.worth{border-left-color:var(--violet)}
+.card.good{border-left-color:var(--good)}
+.tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 8px;border-radius:5px;margin-bottom:7px}
+.costly .tag{background:var(--mark-soft);color:var(--mark)}
+.worth .tag{background:var(--violet-soft);color:var(--violet)}
+.good .tag{background:var(--good-soft);color:var(--good)}
+h3{font-size:17px;font-weight:600;letter-spacing:-.015em;margin:0 0 5px;text-wrap:balance}
+.lede{margin:0;color:var(--ink)}
+details{margin-top:9px}
+summary{font-size:13px;font-weight:600;color:var(--blue);cursor:pointer;list-style:none;
+  display:inline-flex;align-items:center;gap:5px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:0;height:0;border-left:4px solid currentColor;
+  border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;transition:transform .18s}
+details[open] summary::before{transform:rotate(90deg)}
+details p{margin:9px 0 0;color:var(--ink-2);font-size:15px}
+.src{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink-3)}
+.src b{color:var(--ink-3);font-weight:600}
+.ask{background:var(--violet-soft);border:1px solid var(--violet);border-radius:10px;padding:15px 17px;margin-bottom:18px}
+.ask h4{margin:0 0 6px;font-size:15px}
+.ask li{font-size:14px;color:var(--ink-2);margin-bottom:3px}
+.err{background:var(--mark-soft);border:1px solid var(--mark);color:var(--mark);
+  border-radius:10px;padding:14px 16px;font-weight:500}
+.cta{margin-top:30px;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.cta h3{margin-bottom:6px}
+.cta p{margin:0 0 14px;color:var(--ink-2)}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.35);
+  border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:7px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3)}
+footer a{color:var(--blue)}
+</style></head><body>
+<div class="wrap">
+  <header>
+    <svg class="logo" viewBox="0 0 370.8 68.02" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GaugeData">
+      <g fill="#4f6bb3"><path d="M29.84,55.27c-8.87,0-16.06-2.77-21.36-8.24C3.18,41.57.5,35.08.5,27.75s2.69-13.78,7.98-19.15C13.78,3.23,20.71.51,29.07.51c4.53,0,8.8.85,12.69,2.53,3.88,1.67,7.73,4.26,11.45,7.69l.39.36-5.35,5.11-.35-.33c-2.79-2.7-5.85-4.8-9.1-6.24-3.23-1.43-6.6-2.16-10.02-2.16s-6.83.92-10.19,2.74c-3.36,1.82-6.03,4.3-7.93,7.38-1.9,3.08-2.87,6.45-2.87,10.03,0,5.57,2.13,10.51,6.33,14.66,4.2,4.15,9.53,6.26,15.85,6.26,4.67,0,8.76-1.3,12.16-3.85,3.23-2.43,5.29-5.76,6.14-9.92h-15.86v-6.81h23.69v.51c-.15,8.4-2.64,15.04-7.4,19.74-4.77,4.69-11.11,7.07-18.87,7.07h0Z"/><path d="M78.32,55.27c-5.53,0-10.32-2.06-14.25-6.14-3.92-4.07-5.92-8.99-5.92-14.63s2-10.54,5.95-14.56,8.84-6.06,14.53-6.06c5.28,0,9.83,2.01,13.54,5.97v-4.99h6.67v39.15h-6.67v-4.85c-4.04,4.05-8.69,6.11-13.85,6.11ZM78.7,20.48c-3.83,0-7.11,1.42-9.75,4.22-2.65,2.81-3.99,6.17-3.99,9.98s1.37,7.17,4.06,9.98c2.69,2.8,5.96,4.22,9.72,4.22s6.97-1.36,9.66-4.05c2.69-2.69,4.05-6.09,4.05-10.11s-1.34-7.44-3.99-10.15c-2.64-2.71-5.93-4.08-9.76-4.08h0Z"/><path d="M116.09,54.99c-2.84,0-5.45-.74-7.76-2.21-2.31-1.47-4.07-3.52-5.23-6.1-1.14-2.55-1.72-6.49-1.72-11.72V14.86h6.74v18.7c0,4.14.19,6.98.58,8.45.38,1.45.94,2.69,1.67,3.68.71.97,1.63,1.71,2.74,2.18,1.12.48,2.51.73,4.14.73s3.22-.41,4.78-1.21,2.92-1.93,4.03-3.36c1.12-1.43,1.9-2.97,2.33-4.58.43-1.63.65-4.98.65-9.95v-14.64h6.81v39.15h-6.81v-4.93c-3.68,3.92-8.03,5.91-12.94,5.91h0Z"/><path d="M159.25,67.52c-10.12,0-16.96-4.35-20.34-12.92l-.27-.68h7.19l.14.26c2.6,4.66,7,7.02,13.07,7.02,2.8,0,5.34-.55,7.55-1.63,2.18-1.07,3.72-2.5,4.6-4.25.82-1.64,1.27-4.15,1.34-7.47-1.68,1.65-3.66,2.96-5.88,3.89-2.62,1.09-5.37,1.65-8.17,1.65-5.62,0-10.39-1.96-14.18-5.82s-5.69-8.48-5.64-13.72c-.05-5.47,1.96-10.22,5.96-14.11,4-3.88,8.81-5.85,14.31-5.85,5.12,0,9.7,1.96,13.61,5.84v-4.86h6.81v29.69c0,5.07-.45,8.9-1.32,11.37-.89,2.49-2.25,4.63-4.04,6.35-1.79,1.72-3.97,3.04-6.48,3.93-2.49.88-5.27,1.32-8.25,1.32h-.01ZM159.39,20.48c-3.95,0-7.3,1.37-9.97,4.09-2.67,2.71-4.02,5.91-4.02,9.48s1.29,6.65,3.84,9.13,5.87,3.74,9.87,3.74,7.31-1.24,9.84-3.67c2.52-2.43,3.8-5.6,3.8-9.41s-1.3-7.08-3.87-9.58c-2.58-2.51-5.77-3.78-9.49-3.78h0Z"/><path d="M201.57,55.27c-5.86,0-10.76-2.04-14.57-6.07-3.81-4.02-5.74-8.93-5.74-14.59s1.94-10.58,5.77-14.62c3.84-4.05,8.66-6.11,14.33-6.11s10.47,1.95,14.29,5.78c3.81,3.83,5.81,9.14,5.96,15.78v.51h-33.42c.31,3.81,1.67,6.92,4.05,9.26,2.48,2.44,5.48,3.67,8.92,3.67,5.89,0,10.45-2.95,13.56-8.77l.23-.43,5.79,2.98-.24.45c-2.22,4.12-4.9,7.2-7.94,9.18-3.05,1.98-6.75,2.99-10.98,2.99h0ZM214.03,29.84c-.73-2.84-2.22-5.1-4.42-6.73-2.38-1.75-5.15-2.63-8.24-2.63-6.14,0-10.18,3.06-12.33,9.36h25,0Z"/></g>
+      <g fill="#aa68ab"><path d="M225.45,54.02V2.88h10.91c7.14,0,12.46.54,15.83,1.59,3.38,1.07,6.35,2.77,8.81,5.07,2.46,2.3,4.38,5.14,5.71,8.46,1.32,3.3,1.99,7.21,1.99,11.6s-1.04,8.63-3.1,12.52c-2.06,3.91-4.9,6.9-8.44,8.9-3.53,1.99-8.65,3-15.22,3h-16.49,0ZM236.57,48.27c5.99,0,10.38-.3,13.05-.9,2.63-.58,4.96-1.75,6.94-3.48,1.98-1.73,3.51-3.87,4.55-6.35,1.04-2.49,1.57-5.38,1.57-8.61s-.61-6.23-1.81-8.95c-1.19-2.71-2.92-4.97-5.13-6.72s-4.85-2.96-7.85-3.57c-3.05-.62-7.61-.93-13.55-.93h-3.06v39.5h5.3,0Z"/><path d="M290.59,55.28c-5.56,0-10.33-2.01-14.15-5.98-3.82-3.96-5.76-8.76-5.76-14.24s1.95-10.26,5.8-14.18c3.85-3.92,8.53-5.91,13.9-5.91,5.72,0,10.5,2.28,14.23,6.79v-5.82h5.68v38.08h-5.68v-5.52c-4.11,4.5-8.83,6.78-14.03,6.78h.01ZM290.69,20.57c-3.96,0-7.35,1.46-10.08,4.35-2.74,2.89-4.12,6.36-4.12,10.31s1.41,7.41,4.19,10.3c2.77,2.89,6.14,4.35,10.01,4.35s7.24-1.41,10.02-4.18c2.78-2.78,4.18-6.32,4.18-10.54s-1.39-7.57-4.12-10.37c-2.73-2.8-6.12-4.21-10.08-4.21h0Z"/><path d="M325.53,55.28c-2.23,0-3.9-.57-4.97-1.69-1.07-1.11-1.61-2.85-1.61-5.16v-27.43h-6.56v-5.05h6.56V1.62h5.82v14.32h7.54v5.05h-7.54v26.66c0,1.58.27,1.82.28,1.83.08.06.49.26,2.22.26h3.36v4.97l-.42.07c-1.97.33-3.55.5-4.69.5h.01Z"/><path d="M350.59,55.28c-5.56,0-10.33-2.01-14.15-5.98-3.82-3.96-5.76-8.76-5.76-14.24s1.95-10.26,5.8-14.18c3.85-3.92,8.53-5.91,13.9-5.91,5.72,0,10.5,2.28,14.23,6.79v-5.82h5.68v38.08h-5.68v-5.52c-4.11,4.5-8.83,6.78-14.03,6.78h.01ZM350.7,20.57c-3.96,0-7.35,1.46-10.08,4.35-2.74,2.89-4.12,6.36-4.12,10.31s1.41,7.41,4.19,10.3c2.77,2.89,6.14,4.35,10.01,4.35s7.24-1.41,10.02-4.18c2.78-2.78,4.18-6.32,4.18-10.54s-1.39-7.57-4.12-10.37c-2.73-2.8-6.12-4.21-10.08-4.21h0Z"/></g>
+      <g fill="#ff004f"><path d="M165.5,33.23h-10.07c-.06-.24-.16-.47-.35-.66s-.42-.29-.66-.35v-9.7h-.66s0,9.7,0,9.7c-.24.06-.47.16-.66.35s-.29.42-.35.66h-10.08s0,.66,0,.66h10.08c.06.24.16.47.35.66s.42.29.66.35v9.7s.66,0,.66,0v-9.7c.24-.06.47-.16.66-.35s.29-.42.35-.66h10.07s0-.66,0-.66Z"/><path d="M305.8,29.17h-10.07c-.06-.24-.16-.47-.35-.66s-.42-.29-.66-.35v-9.7h-.66s0,9.7,0,9.7c-.24.06-.47.16-.66.35s-.29.42-.35.66h-10.08s0,.66,0,.66h10.08c.06.24.16.47.35.66s.42.29.66.35v9.7s.66,0,.66,0v-9.7c.24-.06.47-.16.66-.35s.29-.42.35-.66h10.07s0-.66,0-.66Z"/></g>
+      <g fill="none" stroke="#ff004f" stroke-miterlimit="10"><circle cx="154.09" cy="33.56" r="5.77"/><circle cx="294.39" cy="29.51" r="5.77"/></g>
+    </svg>
+  </header>
+
+  <h1>Search changed. Has your store kept up?</h1>
+  <p class="lead">Put in your web address and we'll tell you what search engines can and can't work out about your store — with the page each answer came from, so you can check it yourself.</p>
+
+  <form id="f">
+    <input id="u" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" aria-label="Your web address" required>
+    <button id="go" type="submit">Check my store</button>
+  </form>
+  <p class="small">Free. No account, nothing to install, and we never ask for a password.</p>
+
+  <div id="out"></div>
+
+  <footer>
+    <a href="/plans">GaugeData</a> — we read your store the way a search engine does, then fill in what it's missing. One line, any store software.
+    <br><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var f=document.getElementById('f'),u=document.getElementById('u'),
+      go=document.getElementById('go'),out=document.getElementById('out');
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var site=u.value.trim(); if(!site) return;
+    go.disabled=true; go.innerHTML='<span class="spin"></span>Reading your store…';
+    out.innerHTML='';
+
+    fetch('/scan?url='+encodeURIComponent(site))
+      .then(function(r){ return r.text().then(function(t){
+        if(!r.ok) throw new Error(t||'We couldn’t reach that site.');
+        return JSON.parse(t); }); })
+      .then(render)
+      .catch(function(err){
+        out.innerHTML='<div class="err">'+esc(err.message||'Something went wrong.')+
+          ' Check the address and try again — it needs to be a store that’s live on the web.</div>';
+      })
+      .finally(function(){ go.disabled=false; go.textContent='Check my store'; });
+  });
+
+  function render(d){
+    var costly=d.findings.filter(function(x){return x.severity==='costly'}).length,
+        worth=d.findings.filter(function(x){return x.severity==='worth'}).length,
+        issues=costly+worth;
+
+    var h='<h2 style="font-size:24px;letter-spacing:-.02em;margin:0 0 16px">'+
+      (issues?issues+(issues===1?' thing is':' things are')+' keeping this store out of search'
+             :'Good news — nothing’s in the way')+'</h2>';
+
+    h+='<div class="sum">'+
+       '<div><div class="k">Store software</div><div class="v" style="font-size:17px">'+esc(d.platform)+'</div></div>'+
+       '<div><div class="k">Products read</div><div class="v">'+d.products+'</div></div>'+
+       '<div><div class="k">Needs fixing</div><div class="v" style="color:'+(issues?'var(--mark)':'var(--good)')+'">'+issues+'</div></div>'+
+       '</div>';
+
+    if(d.needsConfirming && d.needsConfirming.length){
+      h+='<div class="ask"><h4>A couple of things we’d want you to confirm</h4><ul>'+
+        d.needsConfirming.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+
+        '</ul><p style="margin:8px 0 0;font-size:13.5px;color:var(--ink-2)">'+
+        'We only publish what we can see on your own page. Anything we’re not sure about, we ask.</p></div>';
+    }
+
+    d.findings.forEach(function(x){
+      h+='<div class="card '+esc(x.severity)+'">'+
+         '<span class="tag">'+esc(x.tag)+'</span>'+
+         '<h3>'+esc(x.headline)+'</h3>'+
+         '<p class="lede">'+esc(x.lede)+'</p>'+
+         '<details><summary>Why this matters</summary><p>'+esc(x.detail)+'</p>'+
+         '<div class="src"><b>Found on</b> '+esc(x.source)+'</div></details>'+
+         '</div>';
+    });
+
+    // Always offered, whether or not anything is wrong today. A store that
+    // reads clean this morning still changes its prices this afternoon.
+    h+='<div class="cta"><h3>'+(issues?'Want these fixed?':'Want to keep it that way?')+'</h3>'+
+       '<p>'+(issues
+         ? 'One line pasted into your site and we handle all of it — then keep watching, because prices change and themes break things.'
+         : 'Nothing is wrong today. One line pasted into your site keeps it that way, and shows you who’s on the store while it does.')+'</p>'+
+       '<a href="/plans"><button type="button">See the plans</button></a></div>';
+    out.innerHTML=h;
+    out.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+})();
+</script>
+</body></html>

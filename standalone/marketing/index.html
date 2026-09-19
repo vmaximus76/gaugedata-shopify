@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GaugeData — real-time data from your store, and what to do with it.</title>
+<meta name="description" content="GaugeData reads your Shopify storefront live — page speed, shoppers on site, carts, checkout — as it happens, and lets you act on the moment: put a real discount on the exact page a shopper is viewing, live in seconds, then pull it back with one tap. In plain words, not dashboards. Launching on the Shopify App Store." />
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+<meta property="og:title" content="GaugeData — real-time data from your store" />
+<meta property="og:description" content="Reads your storefront live — then lets you act on it: put a real discount on the exact page a shopper is viewing, live in seconds, and pull it back with one tap. In plain words. Launching on the Shopify App Store." />
+<meta property="og:image" content="./og-image.png" />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --blue:#4f6bb3; --purple:#aa68ab; --green:#1f9d55; --pink:#ff004f; --gray:#6d7175;
+    --ink:#1f2330; --muted:#5b6070; --line:#e6e7ec; --bg:#ffffff; --bg-soft:#f6f6f8;
+  }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Open Sans',-apple-system,'Segoe UI',sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.62; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3 { font-family:'Montserrat',sans-serif; line-height:1.2; letter-spacing:-0.01em; text-wrap:balance; }
+  a { color:var(--blue); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 24px; }
+
+  header {
+    position:sticky; top:0; z-index:10; background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+  }
+  .bar { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:960px; margin:0 auto; }
+  .bar img { height:34px; width:auto; display:block; }
+  .btn {
+    display:inline-block; background:var(--blue); color:#fff; font-weight:700;
+    font-family:'Montserrat',sans-serif; font-size:15px; padding:11px 20px;
+    border-radius:9px; border:none; cursor:pointer; text-decoration:none; white-space:nowrap;
+  }
+  .btn:hover { filter:brightness(1.06); }
+  .btn.ghost { background:var(--bg-soft); color:var(--ink); }
+
+  .hero { padding:88px 0 64px; text-align:center; }
+  .hero h1 { font-size:44px; font-weight:800; max-width:720px; margin:0 auto; }
+  .hero .sub { font-size:19px; color:var(--muted); margin:22px auto 34px; max-width:520px; text-wrap:pretty; }
+  em { font-style:normal; font-weight:700; color:var(--ink); }
+
+  form.signup { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  form.signup input {
+    padding:13px 15px; font-size:16px; border:1px solid var(--line); border-radius:9px;
+    width:320px; max-width:100%; font-family:inherit;
+  }
+  form.signup input:focus { outline:2px solid var(--blue); outline-offset:1px; }
+  .formnote { margin-top:12px; font-size:14px; color:var(--muted); min-height:20px; }
+  .formnote.ok { color:var(--green); font-weight:600; }
+  .formnote.err { color:var(--pink); font-weight:600; }
+
+  section.block { padding:60px 0; border-top:1px solid var(--line); }
+  .kicker { font-family:'Montserrat',sans-serif; font-weight:700; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; }
+  section.block h2 { font-size:30px; font-weight:700; margin:10px 0 14px; }
+  section.block p.lead { font-size:18px; color:var(--muted); max-width:620px; text-wrap:pretty; }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; margin-top:32px; }
+  .card { background:var(--bg-soft); border-radius:14px; padding:24px; }
+  .card .tag { display:inline-block; height:5px; width:40px; border-radius:3px; margin-bottom:14px; }
+  .card h3 { font-size:18px; font-weight:700; margin-bottom:8px; }
+  .card p { font-size:15px; color:var(--muted); }
+
+  ul.diff { list-style:none; padding:0; margin:28px 0 0; display:grid; gap:14px; }
+  ul.diff li { display:flex; gap:12px; font-size:16px; }
+  ul.diff li::before { content:""; flex:0 0 auto; width:9px; height:9px; border-radius:50%; margin-top:9px; background:var(--purple); }
+
+  .feat { margin-top:36px; display:grid; gap:32px; }
+  .feat .grp h3 { font-size:14px; font-family:'Montserrat',sans-serif; font-weight:700; letter-spacing:0.03em; text-transform:uppercase; margin-bottom:14px; padding-bottom:9px; border-bottom:2px solid var(--line); }
+  .feat ul { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+  .feat li { display:flex; gap:11px; font-size:15.5px; color:var(--ink); line-height:1.5; }
+  .feat li::before { content:""; flex:0 0 auto; width:7px; height:7px; border-radius:50%; margin-top:8px; background:var(--bullet,var(--gray)); }
+
+  table.pricing { width:100%; border-collapse:collapse; margin-top:28px; }
+  table.pricing td { padding:18px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.pricing tr:last-child td { border-bottom:none; }
+  table.pricing .plan { font-family:'Montserrat',sans-serif; font-weight:700; font-size:17px; }
+  table.pricing .desc { color:var(--muted); font-size:14px; margin-top:3px; }
+  table.pricing .price { text-align:right; font-family:'Montserrat',sans-serif; font-weight:800; font-size:22px; white-space:nowrap; }
+  table.pricing .price small { display:block; font-weight:600; font-size:12px; color:var(--muted); }
+  .pricenote { margin-top:18px; font-size:14px; color:var(--muted); }
+  .trialbanner {
+    margin-top:16px; padding:18px 22px; border:1px solid var(--blue); border-radius:12px;
+    background:var(--bg-soft);
+  }
+  .trialbanner strong { font-family:'Montserrat',sans-serif; font-size:18px; }
+  .trialbanner p { font-size:14px; color:var(--muted); margin-top:4px; }
+  .trialnote { color:var(--blue); font-weight:700; }
+  .trialchip {
+    display:inline-block; margin:22px auto 0; padding:12px 20px;
+    border:1px solid var(--line); border-radius:12px; background:var(--bg-soft);
+    font-size:16px; color:var(--muted); text-wrap:pretty;
+  }
+
+  .shots { display:grid; gap:46px; margin-top:6px; }
+  .shot { text-align:center; }
+  .shot h3 { font-family:'Montserrat',sans-serif; font-size:17px; font-weight:700; margin-bottom:5px; }
+  .shot p { font-size:14.5px; color:var(--muted); max-width:560px; margin:0 auto 16px; text-wrap:pretty; }
+  /* The screenshots are exported with their own rounded frame + soft
+     shadow on a transparent surround -- don't add a second one, and don't
+     clip the box (that shadow lives inside the transparent margin). */
+  .shot img { width:100%; max-width:820px; height:auto; display:block; margin:0 auto; }
+
+  .demo {
+    width:100%; max-width:860px; height:auto; display:block; margin:0 auto 44px;
+    border-radius:14px; box-shadow:0 14px 50px rgba(20,18,32,0.16); background:var(--ink);
+  }
+
+  .cta { text-align:center; background:var(--bg-soft); border-radius:18px; padding:48px 24px; margin-top:8px; }
+  .cta h2 { font-size:26px; font-weight:700; margin-bottom:18px; }
+
+  footer { border-top:1px solid var(--line); padding:36px 0 48px; color:var(--gray); font-size:13px; text-align:center; }
+  footer a { color:var(--gray); }
+
+  @media (max-width:640px) {
+    .hero { padding:52px 0 44px; }
+    .hero h1 { font-size:31px; }
+    .hero .sub { font-size:17px; max-width:none; }
+    .bar img { height:28px; }
+    .bar .btn { display:none; }
+    section.block h2 { font-size:24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <img src="./logo.svg" alt="GaugeData" />
+    <a class="btn" href="#waitlist">Get the launch link</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1><span style="color:var(--purple)">Real-time data</span> <span style="color:var(--blue)">from your store — and what to do with it.</span></h1>
+    <p class="sub">GaugeData reads your storefront <em>as it happens</em> — page speed on real devices, who's on the site right now, every cart and checkout step. Then it lets you <em>act on the live moment</em>: put a real discount on the exact page a shopper is viewing, live in seconds with a countdown — and pull it back the moment you've seen enough.</p>
+    <form class="signup" id="hero-form">
+      <input type="email" name="email" placeholder="you@yourstore.com" required aria-label="Email address" />
+      <button class="btn" type="submit">Get the launch link</button>
+    </form>
+    <div class="formnote" id="hero-note"></div>
+    <p class="trialchip"><span class="trialnote">Free 3-day trial on every plan.</span> See your live data first — then decide.</p>
+  </section>
+
+  <section class="block" style="border-top:none; padding-top:24px">
+    <span class="kicker" style="color:var(--blue)">A look inside</span>
+    <h2>GaugeData in action.</h2>
+
+    <video
+      class="demo"
+      src="./vid_demo.webm"
+      poster="./vid_demo_poster.jpg"
+      autoplay muted loop playsinline controls preload="metadata"
+      aria-label="GaugeData's Now screen with live store traffic coming in"
+    ></video>
+
+    <div class="shots">
+      <figure class="shot">
+        <h3>Now — your store, live</h3>
+        <p>Page speed, people on the site this minute, checkout health — and the last 15 minutes of activity in plain words.</p>
+        <img src="./screen1.png" alt="GaugeData Now screen: live gauges, the activity feed, and this week's totals" loading="lazy" />
+      </figure>
+      <figure class="shot">
+        <h3>Live Scout — the SEO upkeep, handled</h3>
+        <p>Fills blank product and collection descriptions, adds missing image alt text, scans for broken links. Every switch is off until you turn it on, and it never touches your prices.</p>
+        <img src="./screen2.png" alt="GaugeData Live Scout: the review list and the autonomous SEO action toggles" loading="lazy" />
+      </figure>
+      <figure class="shot">
+        <h3>Real-Time Action — a discount, live in seconds</h3>
+        <p>Put a real discount on your storefront with a countdown — whole store or one page — and take it back down in one tap.</p>
+        <img src="./screen3.png" alt="GaugeData Real-Time Action: the Live Discount form with a running sale" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="block">
+    <span class="kicker" style="color:var(--pink)">Live discounts</span>
+    <h2>Put a page on sale while shoppers are still on it.</h2>
+    <p class="lead">See people on a product or a collection in the live feed, then set a real discount on that page — or the whole store — in a few taps. It goes live in seconds, with a countdown and a running count of how many shoppers it's in front of. The panel shows what's running; one tap takes it back down.</p>
+    <p class="lead" style="margin-top:14px">Automatic or a code. Storewide or scoped to one product or category. Every other screen in GaugeData feeds this one — you watch the store move, and act on it the moment it matters, without leaving Shopify.</p>
+  </section>
+
+  <section class="block">
+    <span class="kicker" style="color:var(--blue)">Live, from your storefront</span>
+    <h2>What GaugeData reads — the moment it happens.</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="tag" style="background:var(--blue)"></span>
+        <h3>Speed &amp; shoppers</h3>
+        <p>Page load time measured on real visitor devices, and a running count of how many people are on your store this second.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--purple)"></span>
+        <h3>Every move</h3>
+        <p>Page views, searches, collection browsing, and every add-to-cart with the product — as it lands, not batched overnight.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--green)"></span>
+        <h3>Checkout, step by step</h3>
+        <p>Checkout starts and checkout errors as they happen, plus where each shopper came from: search, social, a link, or direct.</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:24px">It rides in on a lightweight tracker that installs with the app — no code, no theme edits. And it stores nothing that identifies a shopper: no names, no emails, no IP addresses, ever.</p>
+  </section>
+
+  <section class="block">
+    <span class="kicker" style="color:var(--green)">Everything in the app</span>
+    <h2>The full list.</h2>
+    <p class="lead">One install, nothing to configure. Here's what's in it on day one.</p>
+
+    <div class="feat">
+      <div class="grp" style="--bullet:var(--blue)">
+        <h3 style="color:var(--blue)">On the Now screen</h3>
+        <ul>
+          <li>Three live gauges — store speed, people on the site right now, and checkout success — each with today's running number and a trend line.</li>
+          <li>A live activity strip: the last hour of shopper traffic at a glance.</li>
+          <li>"Today so far" tiles — visitors, add-to-carts, checkouts, and problems.</li>
+          <li>A plain-language activity feed — page views, searches, collection browsing, add-to-carts, checkout steps, and errors as they land. Open any row to see that shopper's whole path through your store.</li>
+          <li>A plain-English weekly summary you can read in one sentence, with your busiest pages.</li>
+          <li>A full event history you can filter by page views, carts, checkouts, errors, or searches.</li>
+          <li>One-click export — store-speed summary as a PDF, activity as a CSV.</li>
+          <li>An attention banner that shows up only when something needs you, and links straight to it.</li>
+        </ul>
+      </div>
+
+      <div class="grp" style="--bullet:var(--purple)">
+        <h3 style="color:var(--purple)">On the Live Scout screen</h3>
+        <ul>
+          <li>A review feed — Scout reads the live data and flags moves worth making: a product getting views but no carts, a jump in checkout errors, a page that stopped loading, a broken product link.</li>
+          <li>Do it or skip it. Anything about a price or a discount opens the Real-Time Action page so you set the numbers — Scout never changes a price on its own.</li>
+          <li>Four SEO chores you can let it handle in the background — fill blank product and collection descriptions, add missing image alt text, keep an eye out for broken links. Each one off until you switch it on.</li>
+          <li>A log of everything Scout has done, right there on the page.</li>
+        </ul>
+      </div>
+
+      <div class="grp" style="--bullet:var(--green)">
+        <h3 style="color:var(--green)">On the Real-Time Action screen</h3>
+        <ul>
+          <li>Send a discount — automatic or a code, storewide or scoped to one product or category, live in seconds with a countdown and a real shopper count.</li>
+          <li>Stop a discount on demand — the panel shows what's running; one tap deletes the discount and takes the banner down, no waiting for the timer.</li>
+          <li>Refresh product pages — push your current prices, stock, and descriptions so search sites show the right information.</li>
+          <li>A running log of every action, yours and Scout's, with the reason and the time.</li>
+        </ul>
+      </div>
+
+      <div class="grp" style="--bullet:var(--gray)">
+        <h3 style="color:var(--gray)">Across the whole app</h3>
+        <ul>
+          <li>Runs inside your Shopify admin — nothing new to log into, and it looks native.</li>
+          <li>Installs with a lightweight storefront tracker — no code, no theme edits.</li>
+          <li>Stores nothing that identifies a shopper — no names, no emails, no IP addresses.</li>
+          <li>Every number is a tile, chip, or sparkline — nothing to interpret.</li>
+          <li>Click a section's bar to collapse it; it stays how you left it.</li>
+          <li>Billed through Shopify, on your regular invoice.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <span class="kicker" style="color:var(--pink)">Pricing</span>
+    <h2>Billed through Shopify, on your regular invoice.</h2>
+    <div class="trialbanner">
+      <strong>Every plan starts with a free 3-day trial.</strong>
+      <p>No free tier — the trial is the free look. Install it, watch the live feed fill with your own storefront traffic, and put a discount live on a page while shoppers are on it. Shopify doesn't bill you until day 3, and you can cancel anytime before then.</p>
+    </div>
+    <table class="pricing">
+      <tr>
+        <td><div class="plan">Starter</div><div class="desc">1,000 cart &amp; checkout events / month</div></td>
+        <td class="price">$19<small>/ 30 days</small></td>
+      </tr>
+      <tr>
+        <td><div class="plan">Growth</div><div class="desc">10,000 cart &amp; checkout events / month · a good place to start</div></td>
+        <td class="price">$39<small>/ 30 days</small></td>
+      </tr>
+      <tr>
+        <td><div class="plan">Pro</div><div class="desc">50,000 cart &amp; checkout events / month</div></td>
+        <td class="price">$79<small>/ 30 days</small></td>
+      </tr>
+    </table>
+    <p class="pricenote">Only cart and checkout events count toward your plan — <em>page views are always free</em>, so browsing traffic never runs up your bill. Anything past the included amount is billed per event and never goes over the plan's monthly cap. Change or cancel anytime. Final pricing confirmed at launch.</p>
+  </section>
+
+  <section class="block" id="waitlist">
+    <div class="cta">
+      <h2>Be first in line when it goes live.</h2>
+      <form class="signup" id="foot-form">
+        <input type="email" name="email" placeholder="you@yourstore.com" required aria-label="Email address" />
+        <button class="btn" type="submit">Get the launch link</button>
+      </form>
+      <div class="formnote" id="foot-note"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    GaugeData &copy; 2026 — launching on the Shopify App Store.<br />
+    <a href="./privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="mailto:support@gaugedata.app">support@gaugedata.app</a>
+  </div>
+</footer>
+
+<script>
+  // The waitlist endpoint lives on the GaugeData daemon (same one the app
+  // talks to). CORS on that route echoes the requesting origin, so this
+  // works from gaugedata.app or any host this file is served from.
+  var WAITLIST_URL = 'https://api.gaugedata.app/waitlist';
+
+  function wire(formId, noteId) {
+    var form = document.getElementById(formId);
+    var note = document.getElementById(noteId);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = form.email.value.trim();
+      if (!email) return;
+      note.className = 'formnote';
+      note.textContent = 'One moment…';
+      fetch(WAITLIST_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email }),
+      })
+        .then(function (r) { return r.ok ? r.json().catch(function () { return {}; }) : Promise.reject(r); })
+        .then(function (data) {
+          note.className = 'formnote ok';
+          note.textContent = data && data.position
+            ? "You're on the list — number " + data.position + " in line. See you at launch."
+            : "You're on the list. See you at launch.";
+          form.reset();
+        })
+        .catch(function () {
+          note.className = 'formnote err';
+          note.textContent = 'That didn’t go through — try again in a moment.';
+        });
+    });
+  }
+  wire('hero-form', 'hero-note');
+  wire('foot-form', 'foot-note');
+</script>
+
+</body>
+</html>

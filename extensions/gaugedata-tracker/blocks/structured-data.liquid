@@ -1,0 +1,144 @@
+{% comment %}
+  GaugeData Structured Data (app embed block).
+
+  Detect-and-fill, not a fixed assumption: this checks what JSON-LD the
+  theme ALREADY rendered on this exact page and only injects Organization
+  and/or WebSite+SearchAction if the theme didn't already provide one --
+  verified against three real themes (Dawn, Debutify, Impulse) that each
+  ship a different, inconsistent subset of this (Dawn and Debutify both
+  have Organization, Impulse has neither; none of the three have WebSite).
+  A fixed "Shopify never ships X" assumption would duplicate schema on
+  some stores and leave real gaps on others -- this checks the live page
+  instead of guessing.
+
+  Product markup is left to the theme entirely either way -- the full
+  product graph lives in the hosted SEO bucket (/seo/store.js).
+{% endcomment %}
+
+<script type="application/json" id="gaugedata-schema-data">
+{
+  "shopName": {{ shop.name | json }},
+  "shopUrl": {{ shop.url | json }},
+  "logoUrl": {{ block.settings.logo_url | json }},
+  "socialLinks": {{ block.settings.social_links | json }}
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var dataEl = document.getElementById('gaugedata-schema-data');
+  if (!dataEl) return;
+  var data;
+  try {
+    data = JSON.parse(dataEl.textContent);
+  } catch (e) {
+    return;
+  }
+
+  // Collects every @type already present on the page, across all existing
+  // JSON-LD blocks (the theme's own, any app's, any @graph nesting) -- this
+  // is the actual "what does this store already have" check, not a guess.
+  function typesAlreadyOnPage() {
+    var found = {};
+    var scripts = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < scripts.length; i++) {
+      var parsed;
+      try {
+        parsed = JSON.parse(scripts[i].textContent);
+      } catch (e) {
+        continue;
+      }
+      var nodes = Array.isArray(parsed) ? parsed : parsed['@graph'] ? parsed['@graph'] : [parsed];
+      for (var j = 0; j < nodes.length; j++) {
+        var t = nodes[j] && nodes[j]['@type'];
+        if (typeof t === 'string') found[t] = true;
+        if (Array.isArray(t)) for (var k = 0; k < t.length; k++) found[t[k]] = true;
+      }
+    }
+    return found;
+  }
+
+  function injectLdJson(obj) {
+    var s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.textContent = JSON.stringify(obj);
+    document.head.appendChild(s);
+  }
+
+  // Waits for the full document, not just this script's position in <head>
+  // -- the theme's own schema (what we're checking against) can render
+  // anywhere in the page, often in <body>, so deciding "what's missing"
+  // before the page is fully parsed would see an incomplete picture and
+  // risk injecting a duplicate.
+  function run() {
+    try {
+      var present = typesAlreadyOnPage();
+
+      if (!present.Organization) {
+        var org = {
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          '@id': data.shopUrl + '#organization',
+          name: data.shopName,
+          url: data.shopUrl
+        };
+        if (data.logoUrl) org.logo = data.logoUrl;
+        if (data.socialLinks) {
+          var links = data.socialLinks.split(',').map(function (l) { return l.trim(); }).filter(Boolean);
+          if (links.length) org.sameAs = links;
+        }
+        injectLdJson(org);
+      }
+
+      if (!present.WebSite) {
+        injectLdJson({
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          '@id': data.shopUrl + '#website',
+          url: data.shopUrl,
+          name: data.shopName,
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: data.shopUrl + '/search?q={search_term_string}',
+            'query-input': 'required name=search_term_string'
+          }
+        });
+      }
+    } catch (e) {
+      /* never break the storefront over structured data */
+    }
+  }
+
+  if (document.readyState === 'complete') {
+    run();
+  } else {
+    window.addEventListener('load', run, { once: true });
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "GaugeData Structured Data",
+  "target": "head",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Checks what structured data your theme already provides on each page, and only fills in Organization and/or WebSite info if your theme doesn't already have it. Product markup always stays with your theme -- nothing is ever duplicated."
+    },
+    {
+      "type": "text",
+      "id": "logo_url",
+      "label": "Logo URL (for search results)"
+    },
+    {
+      "type": "textarea",
+      "id": "social_links",
+      "label": "Social profile URLs (comma-separated)",
+      "info": "Example: https://facebook.com/yourstore, https://instagram.com/yourstore"
+    }
+  ]
+}
+{% endschema %}

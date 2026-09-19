@@ -1,0 +1,55 @@
+name = "GaugeData"
+client_id = "d23a1b3dd2b4376e14272dd148ee6485"
+application_url = "https://api.gaugedata.app/entry"
+embedded = true
+
+[auth]
+# The standalone app's one-click connect (daemon /connect/shopify/callback)
+# now runs on its own Shopify app credentials, not this one -- see
+# platform_connect.rs. This app's only redirect is its own embedded OAuth.
+redirect_urls = [ "https://api.gaugedata.app/auth/callback" ]
+
+[app_proxy]
+url = "https://api.gaugedata.app/proxy"
+subpath = "gaugedata"
+prefix = "apps"
+# Lets the daemon serve a file at https://{merchant's real domain}/apps/gaugedata/*
+# -- same-origin as the merchant's actual storefront, which IndexNow requires
+# for its ownership-verification key file. Without this there's no way to
+# host that file on a domain GaugeData doesn't control.
+
+[webhooks]
+# 2025-01's support window ended January 1, 2026 -- also stale, same issue
+# as shopify_client.rs's SHOPIFY_API_VERSION.
+api_version = "2026-07"
+
+# One subscription block listing all three compliance topics against a single
+# URI -- the shape Shopify documents and reads. The previous
+# [webhooks.api_compliance_topics] table with a per-topic address was never
+# picked up, which is why the automated check reported the mandatory
+# compliance webhooks as missing. /webhooks/compliance reads the topic from
+# X-Shopify-Topic; the old per-topic paths still answer too.
+[[webhooks.subscriptions]]
+compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+uri = "https://api.gaugedata.app/webhooks/compliance"
+
+[access_scopes]
+scopes = "read_products,write_products,write_discounts,write_pixels,read_customer_events"
+# write_discounts backs "Send a special": a real, automatic, no-code
+# discount created via discountAutomaticBasicCreate -- not just a banner
+# claiming a discount that isn't actually applied at checkout.
+# write_pixels + read_customer_events are what webPixelCreate needs -- the
+# daemon calls it at install time to turn on the gaugedata-orders web pixel
+# (order_pixel.rs). Without them the pixel ships with the app but never runs
+# for any shop, and Recent Orders stays empty.
+# Recent Orders deliberately does NOT use a read_orders webhook: that scope
+# gates the whole app's Admin API access behind Shopify's "Protected
+# customer data" approval, even for calls unrelated to orders. Order
+# completion is reported by the gaugedata-orders web pixel instead (see
+# extensions/gaugedata-orders), reading Shopify's own checkout_completed
+# event straight from the shopper's browser -- no order scope, no gate.
+# GaugeData grants scopes through its own OAuth flow (daemon /auth/install +
+# /auth/callback), not Shopify's managed install. Without this, `shopify app
+# deploy` flips the app to managed install and the daemon never receives an
+# access token or creates a shop row -- every /app/* call then 401s.
+use_legacy_install_flow = true

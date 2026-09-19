@@ -1,0 +1,24 @@
+name = "gaugedata-orders"
+type = "web_pixel_extension"
+uid = "cad3832a-346f-dd4f-5713-f7c151e017fc1e49939d"
+
+runtime_context = "strict"
+
+# No merchant-configurable settings needed -- the pixel resolves everything
+# it needs (endpoint, tracking token) itself via /storefront/config, the
+# same as the theme app extension. An empty object is still required by
+# the extension schema.
+[settings]
+type = "object"
+
+[settings.fields]
+
+# This pixel only reports that a purchase happened and what was in it
+# (aggregate line-item titles/quantities/total) -- no marketing use, no
+# customer preferences read, and nothing sold on. Declared honestly rather
+# than copied from a template.
+[customer_privacy]
+analytics = true
+marketing = false
+preferences = false
+sale_of_data = "disabled"

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Shopify: these two scripts, in this order, at the absolute top of
+         <head>, before anything else that could delay them.
+         polaris.js has to load BEFORE app-bridge.js -- confirmed by a
+         Shopify developer (community.shopify.dev/t/order-of-polaris-app-
+         bridge-scripts-loading-on-the-page/33012): app-bridge.js first
+         causes the Polaris web components (s-app-nav, s-link, ...) to not
+         be registered as custom elements yet when App Bridge looks for
+         them, which is why they silently did nothing. The reverse order
+         (app-bridge.js alone, first) was last night's fix for a different
+         problem -- reload loops/flickering/broken nav from App Bridge
+         loading late -- which still holds as long as it's the second
+         script, not delayed by anything after it. The shopify-api-key meta
+         still has to come immediately before app-bridge.js: App Bridge
+         reads that meta tag on load to know which app is initializing, and
+         it's injected at build time from VITE_SHOPIFY_API_KEY. -->
+    <script src="https://cdn.shopify.com/shopifycloud/polaris.js"></script>
+    <meta name="shopify-api-key" content="%VITE_SHOPIFY_API_KEY%" />
+    <script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>GaugeData</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

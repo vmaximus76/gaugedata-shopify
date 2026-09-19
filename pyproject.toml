@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gaugedata-agent"
+version = "0.1.0"
+description = "A minimal local agent scaffold for the GaugeData workspace"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "GaugeData" }]
+
+[project.scripts]
+gaugedata-agent = "main:main"

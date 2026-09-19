@@ -1,0 +1,15 @@
+# Rust build artifacts (daemon/target is 1.3GB, daemon/target2 is 392MB)
+target/
+target2/
+
+# Node
+node_modules/
+dist/
+
+# Repo + local tooling
+.git/
+.agents/
+__pycache__/
+
+# Large local media (marketing assets deploy separately)
+*.webm

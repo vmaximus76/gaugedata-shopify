@@ -1,0 +1,138 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing — GaugeData for Shopify</title>
+<meta name="description" content="GaugeData pricing for Shopify. Live visitor data and real discounts, billed through Shopify on your regular invoice. From $19 a month with a 3-day free trial.">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--ground:#f5f7fb;--surface:#fff;--line:#dfe4f0;--ink:#1b2132;--ink-2:#525c73;--ink-3:#828b9f;
+  --accent:#4f6bb3;--accent-soft:#eaeffa;--accent-line:#c6d2ec;--violet:#aa68ab;
+  --good:#2a8f76;--good-soft:#e4f3ee;--shadow:0 1px 2px rgba(27,33,50,.05),0 10px 28px -14px rgba(27,33,50,.22)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font-size:15px;line-height:1.6;
+  font-family:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:1000px;margin:0 auto;padding:48px 22px 70px}
+.mark{display:block;height:35px;width:auto;margin-bottom:34px}
+h1{font-family:"Montserrat",sans-serif;font-size:clamp(27px,4.6vw,36px);font-weight:800;
+  letter-spacing:-.025em;line-height:1.15;margin:0 0 10px}
+.sub{color:var(--ink-2);margin:0 0 26px;max-width:62ch}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;
+  background:var(--surface);margin-bottom:28px}
+.toggle button{font-family:"Montserrat",sans-serif;font-weight:700;font-size:13.5px;border:0;
+  background:none;color:var(--ink-2);padding:8px 18px;border-radius:999px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.save{color:var(--good);font-weight:700;font-size:13px;margin-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow)}
+.card.pick{border-color:var(--accent-line)}
+.pill{display:inline-block;font-family:"Montserrat",sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+  padding:3px 10px;border-radius:999px;margin-bottom:12px}
+h2{font-family:"Montserrat",sans-serif;font-size:19px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
+.who{color:var(--ink-3);font-size:13.5px;margin:0 0 16px}
+.price{font-family:"Montserrat",sans-serif;font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.per{font-size:14px;font-weight:600;color:var(--ink-3);font-family:"Open Sans",sans-serif}
+.trial{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;
+  border-radius:999px;background:var(--good-soft);color:var(--good);margin:12px 0 18px;font-family:"Montserrat",sans-serif}
+ul{list-style:none;margin:0;padding:0}
+li{position:relative;padding-left:25px;margin-bottom:9px;font-size:14px;color:var(--ink-2)}
+li:before{content:"";position:absolute;left:3px;top:8px;width:9px;height:5px;
+  border-left:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(-45deg)}
+li b{color:var(--ink);font-weight:700}
+.meter{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.meter h3{font-family:"Montserrat",sans-serif;font-size:16px;margin:0 0 8px}
+.meter p{margin:0 0 8px;color:var(--ink-2);font-size:14px}
+.note{font-size:13px;color:var(--ink-3);margin-top:30px;text-align:center}
+.note a{color:var(--accent)}
+</style>
+
+<div class="page">
+  <img class="mark" src="/logo.svg" alt="GaugeData" width="190" height="35">
+
+  <h1>One price for your store.</h1>
+  <p class="sub">Everything is in every plan — the live feed, the discounts, and Scout's
+  SEO upkeep. The only difference is how busy your store is. Billed through Shopify on
+  your regular invoice, with three days free to start and no separate checkout.</p>
+
+  <div class="toggle" role="group" aria-label="Billing period">
+    <button type="button" id="mBtn" aria-pressed="true">Monthly</button>
+    <button type="button" id="yBtn" aria-pressed="false">Yearly</button>
+  </div>
+  <span class="save" id="save" hidden>Two months free</span>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Starter</h2>
+      <p class="who">A store finding its feet.</p>
+      <div class="price"><span data-m="$19" data-y="$190">$19</span><span class="per" data-m=" a month" data-y=" a year"> a month</span></div>
+      <span class="trial">3 days free</span>
+      <ul>
+        <li><b data-m="1,000" data-y="12,000">1,000</b> cart &amp; checkout events <span data-m="a month" data-y="a year">a month</span></li>
+        <li>Live visitor feed, page speed and checkout health</li>
+        <li>Live Discount — storewide or a single page</li>
+        <li>Live Scout findings and automatic SEO upkeep</li>
+      </ul>
+    </div>
+
+    <div class="card pick">
+      <span class="pill">Most stores</span>
+      <h2>Growth</h2>
+      <p class="who">A store with steady traffic.</p>
+      <div class="price"><span data-m="$39" data-y="$390">$39</span><span class="per" data-m=" a month" data-y=" a year"> a month</span></div>
+      <span class="trial">3 days free</span>
+      <ul>
+        <li><b data-m="10,000" data-y="120,000">10,000</b> cart &amp; checkout events <span data-m="a month" data-y="a year">a month</span></li>
+        <li>Live visitor feed, page speed and checkout health</li>
+        <li>Live Discount — storewide or a single page</li>
+        <li>Live Scout findings and automatic SEO upkeep</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Pro</h2>
+      <p class="who">A busy store, or a big catalogue.</p>
+      <div class="price"><span data-m="$79" data-y="$790">$79</span><span class="per" data-m=" a month" data-y=" a year"> a month</span></div>
+      <span class="trial">3 days free</span>
+      <ul>
+        <li><b data-m="50,000" data-y="600,000">50,000</b> cart &amp; checkout events <span data-m="a month" data-y="a year">a month</span></li>
+        <li>Live visitor feed, page speed and checkout health</li>
+        <li>Live Discount — storewide or a single page</li>
+        <li>Live Scout findings and automatic SEO upkeep</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="meter">
+    <h3>What counts, and what never does</h3>
+    <p>Only cart and checkout events count toward your plan. Page views, searches and
+    collection browsing are tracked and shown to you, but never metered — so a busy
+    browsing day costs nothing.</p>
+    <p>Past the included amount you're billed per event, and never above your plan's
+    ceiling: <b>$50</b> on Starter, <b>$150</b> on Growth, <b>$400</b> on Pro
+    <span data-m="a month" data-y="— twelve times that on a yearly plan">a month</span>.</p>
+  </div>
+
+  <p class="note">Prices in USD, charged through Shopify. Cancel any time from your admin.</p>
+  <p class="note"><a href="/privacy">Privacy</a></p>
+</div>
+
+<script>
+(function(){
+  var m=document.getElementById('mBtn'),y=document.getElementById('yBtn'),save=document.getElementById('save');
+  function set(yearly){
+    m.setAttribute('aria-pressed',String(!yearly));
+    y.setAttribute('aria-pressed',String(yearly));
+    save.hidden=!yearly;
+    var k=yearly?'y':'m';
+    document.querySelectorAll('[data-'+k+']').forEach(function(el){
+      el.textContent=el.getAttribute('data-'+k);
+    });
+  }
+  m.addEventListener('click',function(){set(false)});
+  y.addEventListener('click',function(){set(true)});
+})();
+</script>

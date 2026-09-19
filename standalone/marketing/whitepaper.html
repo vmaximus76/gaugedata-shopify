@@ -1,0 +1,292 @@
+<title>Why isn't my shop showing up?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#fbfaf8; --card:#ffffff; --sunk:#f2f3f8;
+  --line:#e2e3ec; --rule:#d7d9e4;
+  --ink:#1b2132; --ink-2:#4c5470; --ink-3:#7d859c;
+  --blue:#4f6bb3; --blue-soft:#eaeffa;
+  --violet:#aa68ab; --violet-soft:#f7edf7;
+  --mark:#ff004f; --mark-soft:#fff0f4;
+  --good:#2a8f76; --good-soft:#e6f4ef;
+}
+:root[data-theme="dark"]{
+  --paper:#14171f; --card:#1b1f2b; --sunk:#191d28;
+  --line:#2b3040; --rule:#343a4d;
+  --ink:#eceef5; --ink-2:#a8afc4; --ink-3:#7d859c;
+  --blue:#8aa4e6; --blue-soft:#212a42;
+  --violet:#cb8ecb; --violet-soft:#2d2340;
+  --mark:#ff4d76; --mark-soft:#33161f;
+  --good:#4bbb9c; --good-soft:#15302a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.wrap{max-width:660px;margin:0 auto;padding:40px 24px 90px}
+
+/* masthead */
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding-bottom:20px;border-bottom:2px solid var(--ink);margin-bottom:38px;flex-wrap:wrap}
+.logo{height:24px;width:auto;display:block}
+.kicker{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+
+h1{font-size:clamp(30px,6vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:700;
+  margin:0 0 16px;text-wrap:balance}
+.standfirst{font-size:19px;color:var(--ink-2);margin:0 0 40px;max-width:56ch}
+h2{font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  margin:52px 0 14px;padding-top:22px;border-top:1px solid var(--rule)}
+h3{font-size:20px;font-weight:600;letter-spacing:-.015em;margin:30px 0 8px;text-wrap:balance}
+p{margin:0 0 17px;max-width:62ch}
+strong{font-weight:600}
+a{color:var(--blue)}
+
+/* the short version */
+.short{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--mark);
+  border-radius:10px;padding:24px 26px;margin:0 0 44px}
+.short .lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--mark);margin-bottom:10px}
+.short p{font-size:18px;margin:0 0 12px}
+.short p:last-child{margin:0}
+
+/* the two-state illustration */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 30px}
+@media (max-width:560px){.split{grid-template-columns:1fr}}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.pane .who{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:12px}
+.pane.now{border-color:var(--line)}
+.pane.after{border-color:var(--blue-soft);background:var(--blue-soft)}
+.ln{font-size:14.5px;padding:6px 0;border-bottom:1px dashed var(--rule);display:flex;
+  justify-content:space-between;gap:12px}
+.ln:last-child{border-bottom:none}
+.ln b{font-weight:600}
+.miss{color:var(--ink-3);font-style:italic}
+.have{color:var(--good);font-weight:600}
+
+/* lists */
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:22px 0 28px}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 42px;max-width:60ch}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;
+  border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;
+  font-size:12.5px;font-weight:600}
+ol.steps b{display:block;margin-bottom:2px}
+ol.steps span{color:var(--ink-2);font-size:15.5px}
+
+ul.plain{list-style:none;padding:0;margin:20px 0 26px}
+ul.plain li{padding:11px 0 11px 26px;border-bottom:1px solid var(--rule);position:relative;
+  color:var(--ink-2);max-width:62ch}
+ul.plain li:last-child{border-bottom:none}
+ul.plain li::before{content:"";position:absolute;left:4px;top:20px;width:7px;height:7px;
+  border-radius:50%;background:var(--violet)}
+ul.plain b{color:var(--ink);font-weight:600}
+
+/* honest limits */
+.limits li::before{background:var(--ink-3)}
+
+/* price */
+.price{display:flex;align-items:baseline;gap:12px;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:20px 24px;margin:22px 0 10px;flex-wrap:wrap}
+.price .fig{font-size:34px;font-weight:700;letter-spacing:-.03em}
+.price .per{color:var(--ink-3);font-size:15px}
+.price .note{color:var(--ink-2);font-size:15px;flex-basis:100%}
+
+.pull{font-size:22px;line-height:1.4;font-weight:600;letter-spacing:-.015em;
+  border-left:3px solid var(--violet);padding:4px 0 4px 20px;margin:34px 0;max-width:52ch}
+
+footer{margin-top:60px;padding-top:22px;border-top:2px solid var(--ink);
+  font-size:14px;color:var(--ink-3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{font-weight:600}
+
+/* ---------------------------------------------------------------
+   Print / Save as PDF — US Letter.
+   Forces the light palette (a dark background would be unreadable
+   and ruinous on ink), keeps every block off a page seam, and drops
+   the type to a comfortable printed size.
+   --------------------------------------------------------------- */
+@page{size:letter portrait;margin:0.75in}
+@media print{
+  :root,:root[data-theme="dark"]{
+    --paper:#fff; --card:#fff; --sunk:#f4f5f8;
+    --line:#c9ccd8; --rule:#d7d9e4;
+    --ink:#14181f; --ink-2:#3d4457; --ink-3:#6b7285;
+    --blue:#3f58a0; --blue-soft:#eef2fb;
+    --violet:#8f4f90; --violet-soft:#f7edf7;
+    --mark:#d8003f; --mark-soft:#fff0f4;
+    --good:#1f7360; --good-soft:#e8f4f0;
+  }
+  html,body{background:#fff !important}
+  body{font-size:10.5pt;line-height:1.5}
+  .wrap{max-width:none;margin:0;padding:0}
+
+  /* keep things whole */
+  h1,h2,h3{break-after:avoid-page;page-break-after:avoid}
+  h2{margin:22pt 0 7pt;padding-top:10pt;font-size:9pt}
+  h3{font-size:12.5pt;margin:14pt 0 4pt}
+  p,li,.ln{orphans:3;widows:3}
+  .short,.split,.pane,.price,.pull,ol.steps li,ul.plain li,footer{
+    break-inside:avoid-page;page-break-inside:avoid}
+  .split{break-inside:avoid-page}
+
+  h1{font-size:26pt;margin-bottom:9pt}
+  .standfirst{font-size:12pt;margin-bottom:20pt}
+  .short{padding:13pt 15pt;margin-bottom:22pt}
+  .short p{font-size:11pt;margin-bottom:7pt}
+  .pull{font-size:14pt;margin:20pt 0}
+  .price .fig{font-size:24pt}
+  ul.plain li{padding:7pt 0 7pt 18pt}
+  ul.plain li::before{top:13pt;width:5pt;height:5pt}
+  ol.steps li{padding-bottom:11pt}
+  .top{margin-bottom:22pt;padding-bottom:11pt}
+  .logo{height:19pt}
+  footer{margin-top:26pt;padding-top:11pt;font-size:9pt}
+
+  /* two columns stay side by side on paper regardless of window width */
+  .split{grid-template-columns:1fr 1fr !important;gap:10pt}
+
+  /* the one link that matters, spelled out for a printed page */
+  a[href^="http"]::after{content:"";}
+  .noprint{display:none !important}
+}
+</style>
+
+<div class="wrap">
+
+  <div class="top">
+    <svg class="logo" role="img" aria-label="GaugeData" viewBox="0 0 370.8 68.02" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#4f6bb3">
+        <path d="M29.84,55.27c-8.87,0-16.06-2.77-21.36-8.24C3.18,41.57.5,35.08.5,27.75s2.69-13.78,7.98-19.15C13.78,3.23,20.71.51,29.07.51c4.53,0,8.8.85,12.69,2.53,3.88,1.67,7.73,4.26,11.45,7.69l.39.36-5.35,5.11-.35-.33c-2.79-2.7-5.85-4.8-9.1-6.24-3.23-1.43-6.6-2.16-10.02-2.16s-6.83.92-10.19,2.74c-3.36,1.82-6.03,4.3-7.93,7.38-1.9,3.08-2.87,6.45-2.87,10.03,0,5.57,2.13,10.51,6.33,14.66,4.2,4.15,9.53,6.26,15.85,6.26,4.67,0,8.76-1.3,12.16-3.85,3.23-2.43,5.29-5.76,6.14-9.92h-15.86v-6.81h23.69v.51c-.15,8.4-2.64,15.04-7.4,19.74-4.77,4.69-11.11,7.07-18.87,7.07h0Z"/>
+        <path d="M78.32,55.27c-5.53,0-10.32-2.06-14.25-6.14-3.92-4.07-5.92-8.99-5.92-14.63s2-10.54,5.95-14.56,8.84-6.06,14.53-6.06c5.28,0,9.83,2.01,13.54,5.97v-4.99h6.67v39.15h-6.67v-4.85c-4.04,4.05-8.69,6.11-13.85,6.11ZM78.7,20.48c-3.83,0-7.11,1.42-9.75,4.22-2.65,2.81-3.99,6.17-3.99,9.98s1.37,7.17,4.06,9.98c2.69,2.8,5.96,4.22,9.72,4.22s6.97-1.36,9.66-4.05c2.69-2.69,4.05-6.09,4.05-10.11s-1.34-7.44-3.99-10.15c-2.64-2.71-5.93-4.08-9.76-4.08h0Z"/>
+        <path d="M116.09,54.99c-2.84,0-5.45-.74-7.76-2.21-2.31-1.47-4.07-3.52-5.23-6.1-1.14-2.55-1.72-6.49-1.72-11.72V14.86h6.74v18.7c0,4.14.19,6.98.58,8.45.38,1.45.94,2.69,1.67,3.68.71.97,1.63,1.71,2.74,2.18,1.12.48,2.51.73,4.14.73s3.22-.41,4.78-1.21,2.92-1.93,4.03-3.36c1.12-1.43,1.9-2.97,2.33-4.58.43-1.63.65-4.98.65-9.95v-14.64h6.81v39.15h-6.81v-4.93c-3.68,3.92-8.03,5.91-12.94,5.91h0Z"/>
+        <path d="M159.25,67.52c-10.12,0-16.96-4.35-20.34-12.92l-.27-.68h7.19l.14.26c2.6,4.66,7,7.02,13.07,7.02,2.8,0,5.34-.55,7.55-1.63,2.18-1.07,3.72-2.5,4.6-4.25.82-1.64,1.27-4.15,1.34-7.47-1.68,1.65-3.66,2.96-5.88,3.89-2.62,1.09-5.37,1.65-8.17,1.65-5.62,0-10.39-1.96-14.18-5.82s-5.69-8.48-5.64-13.72c-.05-5.47,1.96-10.22,5.96-14.11,4-3.88,8.81-5.85,14.31-5.85,5.12,0,9.7,1.96,13.61,5.84v-4.86h6.81v29.69c0,5.07-.45,8.9-1.32,11.37-.89,2.49-2.25,4.63-4.04,6.35-1.79,1.72-3.97,3.04-6.48,3.93-2.49.88-5.27,1.32-8.25,1.32h-.01ZM159.39,20.48c-3.95,0-7.3,1.37-9.97,4.09-2.67,2.71-4.02,5.91-4.02,9.48s1.29,6.65,3.84,9.13,5.87,3.74,9.87,3.74,7.31-1.24,9.84-3.67c2.52-2.43,3.8-5.6,3.8-9.41s-1.3-7.08-3.87-9.58c-2.58-2.51-5.77-3.78-9.49-3.78h0Z"/>
+        <path d="M201.57,55.27c-5.86,0-10.76-2.04-14.57-6.07-3.81-4.02-5.74-8.93-5.74-14.59s1.94-10.58,5.77-14.62c3.84-4.05,8.66-6.11,14.33-6.11s10.47,1.95,14.29,5.78c3.81,3.83,5.81,9.14,5.96,15.78v.51h-33.42c.31,3.81,1.67,6.92,4.05,9.26,2.48,2.44,5.48,3.67,8.92,3.67,5.89,0,10.45-2.95,13.56-8.77l.23-.43,5.79,2.98-.24.45c-2.22,4.12-4.9,7.2-7.94,9.18-3.05,1.98-6.75,2.99-10.98,2.99h0ZM214.03,29.84c-.73-2.84-2.22-5.1-4.42-6.73-2.38-1.75-5.15-2.63-8.24-2.63-6.14,0-10.18,3.06-12.33,9.36h25,0Z"/>
+      </g>
+      <g fill="#aa68ab">
+        <path d="M225.45,54.02V2.88h10.91c7.14,0,12.46.54,15.83,1.59,3.38,1.07,6.35,2.77,8.81,5.07,2.46,2.3,4.38,5.14,5.71,8.46,1.32,3.3,1.99,7.21,1.99,11.6s-1.04,8.63-3.1,12.52c-2.06,3.91-4.9,6.9-8.44,8.9-3.53,1.99-8.65,3-15.22,3h-16.49,0ZM236.57,48.27c5.99,0,10.38-.3,13.05-.9,2.63-.58,4.96-1.75,6.94-3.48,1.98-1.73,3.51-3.87,4.55-6.35,1.04-2.49,1.57-5.38,1.57-8.61s-.61-6.23-1.81-8.95c-1.19-2.71-2.92-4.97-5.13-6.72s-4.85-2.96-7.85-3.57c-3.05-.62-7.61-.93-13.55-.93h-3.06v39.5h5.3,0Z"/>
+        <path d="M290.59,55.28c-5.56,0-10.33-2.01-14.15-5.98-3.82-3.96-5.76-8.76-5.76-14.24s1.95-10.26,5.8-14.18c3.85-3.92,8.53-5.91,13.9-5.91,5.72,0,10.5,2.28,14.23,6.79v-5.82h5.68v38.08h-5.68v-5.52c-4.11,4.5-8.83,6.78-14.03,6.78h.01ZM290.69,20.57c-3.96,0-7.35,1.46-10.08,4.35-2.74,2.89-4.12,6.36-4.12,10.31s1.41,7.41,4.19,10.3c2.77,2.89,6.14,4.35,10.01,4.35s7.24-1.41,10.02-4.18c2.78-2.78,4.18-6.32,4.18-10.54s-1.39-7.57-4.12-10.37c-2.73-2.8-6.12-4.21-10.08-4.21h0Z"/>
+        <path d="M325.53,55.28c-2.23,0-3.9-.57-4.97-1.69-1.07-1.11-1.61-2.85-1.61-5.16v-27.43h-6.56v-5.05h6.56V1.62h5.82v14.32h7.54v5.05h-7.54v26.66c0,1.58.27,1.82.28,1.83.08.06.49.26,2.22.26h3.36v4.97l-.42.07c-1.97.33-3.55.5-4.69.5h.01Z"/>
+        <path d="M350.59,55.28c-5.56,0-10.33-2.01-14.15-5.98-3.82-3.96-5.76-8.76-5.76-14.24s1.95-10.26,5.8-14.18c3.85-3.92,8.53-5.91,13.9-5.91,5.72,0,10.5,2.28,14.23,6.79v-5.82h5.68v38.08h-5.68v-5.52c-4.11,4.5-8.83,6.78-14.03,6.78h.01ZM350.7,20.57c-3.96,0-7.35,1.46-10.08,4.35-2.74,2.89-4.12,6.36-4.12,10.31s1.41,7.41,4.19,10.3c2.77,2.89,6.14,4.35,10.01,4.35s7.24-1.41,10.02-4.18c2.78-2.78,4.18-6.32,4.18-10.54s-1.39-7.57-4.12-10.37c-2.73-2.8-6.12-4.21-10.08-4.21h0Z"/>
+      </g>
+      <g fill="#ff004f">
+        <path d="M165.5,33.23h-10.07c-.06-.24-.16-.47-.35-.66s-.42-.29-.66-.35v-9.7h-.66s0,9.7,0,9.7c-.24.06-.47.16-.66.35s-.29.42-.35.66h-10.08s0,.66,0,.66h10.08c.06.24.16.47.35.66s.42.29.66.35v9.7s.66,0,.66,0v-9.7c.24-.06.47-.16.66-.35s.29-.42.35-.66h10.07s0-.66,0-.66Z"/>
+        <path d="M305.8,29.17h-10.07c-.06-.24-.16-.47-.35-.66s-.42-.29-.66-.35v-9.7h-.66s0,9.7,0,9.7c-.24.06-.47.16-.66.35s-.29.42-.35.66h-10.08s0,.66,0,.66h10.08c.06.24.16.47.35.66s.42.29.66.35v9.7s.66,0,.66,0v-9.7c.24-.06.47-.16.66-.35s.29-.42.35-.66h10.07s0-.66,0-.66Z"/>
+      </g>
+      <g fill="none" stroke="#ff004f" stroke-miterlimit="10">
+        <circle cx="154.09" cy="33.56" r="5.77"/><circle cx="294.39" cy="29.51" r="5.77"/>
+      </g>
+    </svg>
+    <span class="kicker">For shop owners</span>
+  </div>
+
+  <h1>Why isn't my shop showing up?</h1>
+  <p class="standfirst">Your products are online. Search engines can see the pages. They just can't tell what's on them — and that's a fixable thing, without rebuilding anything.</p>
+
+  <div class="short">
+    <div class="lbl">The short version</div>
+    <p>Search engines used to read your pages like a person does. Now they expect a shop to spell things out: <strong>this is a product, it costs this, we have it in stock.</strong></p>
+    <p>Older shops never got set up that way, because nothing ever told them to. So the pages get listed, but the products don't — and it looks like your shop just isn't there.</p>
+    <p>GaugeData fixes that from one line you paste into your site. We don't touch anything else, and you can remove it in ten seconds.</p>
+  </div>
+
+  <h2>What actually changed</h2>
+
+  <p>Ten years ago, getting found meant having the right words on the page. Search engines read the text and did their best to work out the rest.</p>
+
+  <p>That's not how it works now. Google and the newer answer tools expect a shop to <em>state</em> its facts in a form built for machines — the name of the item, the price, the currency, whether it's in stock, who sells it. When a shop does that, its products can turn up with a photo and a price beside them. When it doesn't, they mostly don't turn up at all.</p>
+
+  <p>Big retailers did this years ago. Newer platforms do some of it automatically. <strong>Shops built before about 2018, or built custom, usually do none of it</strong> — and nobody ever mentioned it, because the people who sell this work go after larger accounts.</p>
+
+  <p class="pull">You're not behind because you did something wrong. You're behind because the ground moved and nobody sent a letter.</p>
+
+  <h2>What it looks like on a real shop</h2>
+
+  <p>Here's an actual scan of a small guitar-parts shop — twenty products, well run, photographs on everything. This is what search engines could work out about it, before and after:</p>
+
+  <div class="split">
+    <div class="pane now">
+      <div class="who">What they can tell today</div>
+      <div class="ln"><b>It's a page</b><span class="have">Yes</span></div>
+      <div class="ln"><b>It's a product</b><span class="have">Yes</span></div>
+      <div class="ln"><b>What it costs</b><span class="miss">can't tell</span></div>
+      <div class="ln"><b>In stock?</b><span class="miss">can't tell</span></div>
+      <div class="ln"><b>Who sells it</b><span class="miss">can't tell</span></div>
+      <div class="ln"><b>Any reviews</b><span class="miss">can't tell</span></div>
+    </div>
+    <div class="pane after">
+      <div class="who">After</div>
+      <div class="ln"><b>It's a page</b><span class="have">Yes</span></div>
+      <div class="ln"><b>It's a product</b><span class="have">Yes</span></div>
+      <div class="ln"><b>What it costs</b><span class="have">$18.95</span></div>
+      <div class="ln"><b>In stock?</b><span class="have">Yes</span></div>
+      <div class="ln"><b>Who sells it</b><span class="have">Named</span></div>
+      <div class="ln"><b>Any reviews</b><span class="have">Ready</span></div>
+    </div>
+  </div>
+
+  <p>Nothing on their website changed. No redesign, no new platform, no pages rewritten. The shop simply started saying out loud what it had always had.</p>
+
+  <h2>What we do</h2>
+
+  <ul class="plain">
+    <li><b>Read your shop the way a search engine does</b> and tell you, page by page, what it can and can't work out. You see this before you pay anything.</li>
+    <li><b>Write the missing part</b> — the name, price, availability, photos and business details — and keep it somewhere search engines can fetch it.</li>
+    <li><b>Tell them the moment something changes</b>, instead of waiting weeks for them to come back and look.</li>
+    <li><b>Keep watching.</b> Prices change, items sell out, links break, themes update. It gets re-checked and re-sent without you doing anything.</li>
+    <li><b>Show you who's on your shop right now</b> — what they're looking at and how long they've been there — and let you put an offer on their screen while they're still there.</li>
+  </ul>
+
+  <h3>We check our own work against your page</h3>
+  <p>Before we tell a search engine your item costs $18.95, we look at your page and confirm that's what a customer sees. If it isn't, we don't guess — we ask you. <strong>A wrong price in search results is worse than no price at all</strong>, and it's your name on it, not ours.</p>
+
+  <h2>What you have to do</h2>
+
+  <ol class="steps">
+    <li><b>Tell us your web address.</b><span>We scan the shop and show you what we found. No account, nothing installed, no card.</span></li>
+    <li><b>Paste one line into your site.</b><span>The same place your other tools go. If you'd rather not, whoever built your site can do it in a minute.</span></li>
+    <li><b>That's it.</b><span>We do the rest and tell you when something needs you. Nothing about your prices or your discounts happens without you deciding it.</span></li>
+  </ol>
+
+  <p><strong>We never need your passwords</strong>, and we never change your website's files. Everything we add sits on top. Delete the line and your site is exactly as it was — nothing left behind, nothing to undo.</p>
+
+  <h2>What it doesn't do</h2>
+
+  <p>Every tool in this corner of the market oversells. Here's the honest edge of ours.</p>
+
+  <ul class="plain limits">
+    <li><b>It can't promise you'll rank first.</b> It makes your shop readable. Where you land still depends on your prices, your competition and your reputation. Anyone promising a position is guessing.</li>
+    <li><b>It won't fix a shop nobody can find at all.</b> If search engines have never indexed your site, that comes first — and we show you how to sort it, free, in the first two minutes.</li>
+    <li><b>It's not instant.</b> Search engines re-check in their own time. Days, sometimes a few weeks.</li>
+    <li><b>It doesn't write your shop for you.</b> Bad photos and thin descriptions are still bad photos and thin descriptions. We'll tell you which ones they are.</li>
+    <li><b>It won't spend your money.</b> No discount, no price change, no offer goes live unless you press the button yourself. Nothing runs on your margin without your say-so.</li>
+  </ul>
+
+  <h2>What we keep about your customers</h2>
+
+  <p>What happened, never who it was. No names, no email addresses, no IP addresses — not stored, not collected, not sold, not shared. We can tell you someone spent six minutes on a product and came from a search. We can't tell you who they were, and neither can anyone else who ever asks us.</p>
+
+  <h2>What it costs</h2>
+
+  <div class="price">
+    <span class="fig">$39</span><span class="per">a month, per shop</span>
+    <span class="note">The scan is free and you keep the report. Cancel whenever you like — your website is untouched either way.</span>
+  </div>
+
+  <p>If you run more than one shop, each one is priced the same and they sit under a single login.</p>
+
+  <h2>Where to start</h2>
+
+  <p>Get the scan. It's free, it takes a couple of minutes, and it works whether or not you ever pay us a penny — you'll know exactly what a search engine can and can't tell about your shop, with the page it came from next to each one.</p>
+
+  <p>If nothing's wrong, we'll say so. That happens, and it's worth knowing too.</p>
+
+  <p class="noprint" style="font-size:13.5px;color:var(--ink-3);margin-top:44px">
+    To keep a copy: press <span class="mono">⌘P</span> (or <span class="mono">Ctrl&nbsp;P</span>) and choose <b>Save as PDF</b>. It's set up for letter paper.
+  </p>
+
+  <footer>
+    <span>GaugeData · <a href="https://gaugedata.app">gaugedata.app</a></span>
+    <span class="mono">September 2026</span>
+  </footer>
+
+</div>

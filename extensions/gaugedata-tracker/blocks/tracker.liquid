@@ -1,0 +1,54 @@
+{% comment %}
+  GaugeData storefront tracker (app embed block).
+  Renders the tracker script with the shop domain and ingest endpoint baked
+  in; the script fetches its own tracking token from /storefront/config at
+  runtime, so nothing sensitive lives in the liquid.
+{% endcomment %}
+
+<script
+  src="{{ 'gaugedata-tracker.js' | asset_url }}"
+  data-gaugedata-shop="{{ shop.permanent_domain }}"
+  data-gaugedata-endpoint="{{ block.settings.endpoint }}"
+  data-gaugedata-enabled="{{ block.settings.enabled }}"
+  data-gaugedata-banner-position="{{ block.settings.banner_position }}"
+  data-gaugedata-banner-color="{{ block.settings.banner_color }}"
+  defer
+></script>
+
+{% schema %}
+{
+  "name": "GaugeData Tracker",
+  "target": "body",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Send storefront activity to GaugeData",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "endpoint",
+      "label": "GaugeData ingest endpoint",
+      "default": "https://api.gaugedata.app"
+    },
+    {
+      "type": "select",
+      "id": "banner_position",
+      "label": "\"Send a special\" banner position",
+      "info": "Where the offer banner from the Real-Time Action panel appears. Pick whichever doesn't collide with this theme's own header or announcement bar.",
+      "options": [
+        { "value": "top", "label": "Top of page" },
+        { "value": "bottom", "label": "Bottom of page" }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "color",
+      "id": "banner_color",
+      "label": "\"Send a special\" banner color",
+      "default": "#1f9d55"
+    }
+  ]
+}
+{% endschema %}
