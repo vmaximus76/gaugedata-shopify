@@ -66,7 +66,7 @@ Alternates:
 
 ## 3. App introduction  (100 characters, two brief sentences)
 
-> See who's on your store right now. Put the page they're viewing on sale in seconds.  *(83)*
+> See who's on your store pages, now. Place a discount in real-time to the visitor.  *(81)*
 
 ---
 
@@ -75,14 +75,14 @@ Alternates:
 The form gives you 500, not 2000. No links, no formatting, no statistics, no
 testimonials — the field rejects the first two and reviewers reject the rest.
 
-> Most analytics apps hand you a dashboard and leave the work to you. GaugeData
-> watches your store live and lets you act on what you see without leaving
-> Shopify. Watch visitors move through your store as it happens, then put a real
-> discount on the exact page someone is viewing, with a countdown, and take it
-> down in one tap. Live Scout flags pages worth a look and handles routine SEO
-> upkeep on its own. No customer names, emails, or IP addresses are ever stored.
+> A lot of new stores don't show up on Google yet, and most visitors leave without
+> buying. GaugeData checks whether your store is in Google search and walks you
+> through getting it listed. Scout can write missing product descriptions and image
+> alt text, and it lets you know when a product page stops loading. You can also
+> watch what visitors are looking at as they browse and put a discount on that page
+> while they're still there, with a countdown.
 
-*(462 characters)*
+*(446 characters)*
 
 ---
 
@@ -91,11 +91,11 @@ testimonials — the field rejects the first two and reviewers reject the rest.
 Describe what the merchant gets, never the mechanics behind it — Shopify calls
 that out explicitly. Five is the maximum and worth using.
 
-1. Watch visitors move through your store live — pages, searches, carts, checkouts  *(79)*
-2. Put a real discount on the page a visitor is viewing, live in seconds  *(69)*
-3. Stop any discount in one tap, storewide or on one page  *(54)*
-4. Live Scout flags pages worth a look and fills in missing SEO on its own  *(71)*
-5. Page speed, live visitor count and checkout health on one screen  *(64)*
+1. Check if your store is on Google, with steps to get it listed  *(61)*
+2. Fill in missing product descriptions and image alt text  *(55)*
+3. See what visitors view, search for and add to cart as it happens  *(64)*
+4. Put a discount on one page or the whole store, and end it anytime  *(65)*
+5. Find out when an add to cart or checkout fails, and why  *(55)*
 
 ---
 
