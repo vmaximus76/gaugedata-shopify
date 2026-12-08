@@ -153,7 +153,7 @@ export default {
   "tourRtaSpecialTitle": "Live-Rabatt",
   "tourRtaSpecialBody": "Setze in Sekunden einen echten Rabatt in deinen Shop, mit Countdown. Gut für einen ruhigen Nachmittag oder ein Produkt, das angesehen, aber nicht gekauft wird. Du legst die Höhe fest; ein Tipp beendet ihn.",
   "tourRtaRefreshTitle": "Produktseiten auffrischen",
-  "tourRtaRefreshBody": "Sagt Google und Bing, dass sich Preise und Bestand geändert haben, damit deine Einträge im Netz zu dem passen, was wirklich im Shop steht.",
+  "tourRtaRefreshBody": "Markiert jede Produktseite in deiner Sitemap als aktualisiert, damit Google und Bing sie beim nächsten Besuch neu prüfen und deine aktuellen Preise und Bestände zeigen.",
   "tourRtaLogTitle": "Letzte Aktionen",
   "tourRtaLogBody": "Jede Aktion — von dir oder von Scout — mit Grund und Zeitpunkt.",
   "taglineAccent": "Echtzeitdaten",

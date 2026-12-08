@@ -32,7 +32,7 @@ export default {
   tourRtaSpecialTitle: 'Live Discount',
   tourRtaSpecialBody: 'Put a real discount on your storefront in seconds, with a countdown. Good for a slow afternoon, or a product that’s getting looks but no sales. You set the amount; one tap ends it.',
   tourRtaRefreshTitle: 'Refresh product pages',
-  tourRtaRefreshBody: 'Tells Google and Bing your prices and stock have changed, so your listings out on the web match what’s actually in your store.',
+  tourRtaRefreshBody: 'Marks every product page as updated in your sitemap, so Google and Bing re-check them on their next visit and show your current prices and stock.',
   tourRtaLogTitle: 'Recent Actions',
   tourRtaLogBody: 'Every action taken — by you or by Scout — with why and when.',
 

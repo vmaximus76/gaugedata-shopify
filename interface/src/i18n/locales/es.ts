@@ -153,7 +153,7 @@ export default {
   "tourRtaSpecialTitle": "Descuento en vivo",
   "tourRtaSpecialBody": "Pon un descuento real en tu tienda en segundos, con cuenta atrás. Bueno para una tarde floja, o un producto que recibe visitas pero no ventas. Tú fijas la cantidad; un toque lo termina.",
   "tourRtaRefreshTitle": "Actualizar páginas de producto",
-  "tourRtaRefreshBody": "Le dice a Google y Bing que tus precios y tu stock han cambiado, para que tus fichas en la web coincidan con lo que hay en tu tienda.",
+  "tourRtaRefreshBody": "Marca cada página de producto como actualizada en tu sitemap, para que Google y Bing las revisen en su próxima visita y muestren tus precios y stock actuales.",
   "tourRtaLogTitle": "Acciones recientes",
   "tourRtaLogBody": "Cada acción — tuya o de Scout — con el motivo y el momento.",
   "taglineAccent": "Datos en tiempo real",

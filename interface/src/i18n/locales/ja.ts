@@ -153,7 +153,7 @@ export default {
   "tourRtaSpecialTitle": "ライブ割引",
   "tourRtaSpecialBody": "カウントダウン付きの本物の割引を、数秒でストアに出せます。客足の鈍い午後や、見られてはいるが売れていない商品に。金額はあなたが決め、ワンタップで終了できます。",
   "tourRtaRefreshTitle": "商品ページを更新",
-  "tourRtaRefreshBody": "価格や在庫が変わったことを Google と Bing に伝え、ウェブ上の掲載内容を実際のストアに合わせます。",
+  "tourRtaRefreshBody": "サイトマップ上ですべての商品ページを更新済みにし、Google と Bing が次回の巡回で再確認して、現在の価格と在庫を表示できるようにします。",
   "tourRtaLogTitle": "最近の操作",
   "tourRtaLogBody": "あなたとスカウトによるすべての操作を、理由と時刻とともに記録します。",
   "taglineAccent": "リアルタイムデータ",

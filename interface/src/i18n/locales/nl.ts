@@ -153,7 +153,7 @@ export default {
   "tourRtaSpecialTitle": "Live korting",
   "tourRtaSpecialBody": "Zet in seconden een echte korting op je winkel, met een aftelklok. Handig op een rustige middag, of bij een product dat wel bekeken maar niet gekocht wordt. Jij bepaalt het bedrag; één tik beëindigt het.",
   "tourRtaRefreshTitle": "Productpagina’s verversen",
-  "tourRtaRefreshBody": "Vertelt Google en Bing dat je prijzen en voorraad zijn veranderd, zodat je vermeldingen op het web kloppen met wat er echt in je winkel staat.",
+  "tourRtaRefreshBody": "Markeert elke productpagina als bijgewerkt in je sitemap, zodat Google en Bing ze bij hun volgende bezoek opnieuw bekijken en je actuele prijzen en voorraad tonen.",
   "tourRtaLogTitle": "Recente acties",
   "tourRtaLogBody": "Elke actie — van jou of van Scout — met het waarom en wanneer.",
   "taglineAccent": "Realtime gegevens",
