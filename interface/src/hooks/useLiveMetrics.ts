@@ -67,6 +67,8 @@ export interface DashboardMetrics {
   todayCheckouts: number;
   /** Checkout problems so far today. */
   todayProblems: number;
+  /** Today's checkout problems, newest first, with their packed detail. */
+  todayProblemList: { id: string; at: number; detail: string }[];
   /** Event count per 2-minute bucket over the last hour, oldest first. */
   activityStrip: number[];
   broadcasts: Broadcast[];
@@ -85,6 +87,7 @@ const EMPTY: DashboardMetrics = {
   todayCartAdds: 0,
   todayCheckouts: 0,
   todayProblems: 0,
+  todayProblemList: [],
   activityStrip: new Array(STRIP_BUCKETS).fill(0),
   broadcasts: [],
   mode: 'waiting',
@@ -95,6 +98,7 @@ interface SeenEvent {
   at: number;
   kind: string;
   vid: string;
+  detail: string;
 }
 
 const ACTION_KEY: Record<string, string> = {
@@ -212,6 +216,7 @@ export const useLiveMetrics = (): DashboardMetrics => {
                 id: String(e.id),
                 at: e.receivedAt,
                 kind: fb.kind,
+                detail: fb.detail,
                 vid: e.visitor ?? (e.payload.includes('|') ? e.payload.split('|')[0] : ''),
               });
             }
@@ -275,7 +280,8 @@ export const useLiveMetrics = (): DashboardMetrics => {
         today.filter((e) => e.kind === 'PAGE_VIEW').length;
       const todayCartAdds = today.filter((e) => e.kind === 'CART_ADD').length;
       const todayCheckouts = today.filter((e) => e.kind === 'CHECKOUT_START').length;
-      const todayProblems = today.filter((e) => e.kind === 'CHECKOUT_ERROR').length;
+      const todayProblemEvents = today.filter((e) => e.kind === 'CHECKOUT_ERROR');
+      const todayProblems = todayProblemEvents.length;
 
       // Activity strip: events per 2-min bucket across the last hour.
       const strip = new Array(STRIP_BUCKETS).fill(0);
@@ -309,6 +315,7 @@ export const useLiveMetrics = (): DashboardMetrics => {
         todayCartAdds,
         todayCheckouts,
         todayProblems,
+        todayProblemList: todayProblemEvents.map((e) => ({ id: e.id, at: e.at, detail: e.detail })),
         activityStrip: strip,
         broadcasts: [...broadcasts.current],
         mode: mode.current,

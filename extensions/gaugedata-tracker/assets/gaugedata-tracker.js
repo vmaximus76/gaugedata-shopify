@@ -329,20 +329,61 @@
     }
   }
 
+  // A failed cart/checkout request is only useful to the merchant if it
+  // says where it happened and why. Shopify's cart API answers a refused
+  // add with JSON like {"status":422,"description":"..."}; that reason is
+  // the one thing that tells them what to fix (sold out, subscription-only
+  // product, quantity limit...). Wire format, after "CHECKOUT_ERROR:":
+  //   <step>~<http status>~<page path>~<Shopify's reason>
+  // No "|" anywhere: the daemon reads a trailing "|xx" as a traffic source.
+  function clean(s, max) {
+    return String(s == null ? '' : s).replace(/[|~\r\n]+/g, ' ').trim().slice(0, max);
+  }
+
+  function sendProblem(step, res) {
+    var status = res ? res.status : 0;
+    var path = clean(location.pathname, 80);
+    function emit(reason) {
+      send('CHECKOUT_ERROR:' + step + '~' + status + '~' + path + '~' + clean(reason, 110));
+    }
+    if (!res) return emit('');
+    try {
+      res
+        .clone()
+        .json()
+        .then(function (body) {
+          emit((body && (body.description || body.message || body.errors)) || '');
+        })
+        .catch(function () {
+          emit('');
+        });
+    } catch (e) {
+      emit('');
+    }
+  }
+
   function hookCart() {
     if (typeof nativeFetch === 'function') {
       window.fetch = function (input, init) {
         var url = typeof input === 'string' ? input : (input && input.url) || '';
         var isCartAdd = /\/cart\/add/.test(url);
         var isCheckout = /\/checkout/.test(url);
-        return nativeFetch.apply(this, arguments).then(function (res) {
-          if (isCartAdd) {
-            if (res.ok) sendCartAdd(cartAddId(url, init && init.body));
-            else send('CHECKOUT_ERROR');
+        return nativeFetch.apply(this, arguments).then(
+          function (res) {
+            if (isCartAdd) {
+              if (res.ok) sendCartAdd(cartAddId(url, init && init.body));
+              else sendProblem('cart', res);
+            }
+            if (isCheckout && !res.ok) sendProblem('checkout', res);
+            return res;
+          },
+          function (err) {
+            // Network failure: the visitor's request never reached Shopify.
+            if (isCartAdd) sendProblem('cart', null);
+            else if (isCheckout) sendProblem('checkout', null);
+            throw err;
           }
-          if (isCheckout && !res.ok) send('CHECKOUT_ERROR');
-          return res;
-        });
+        );
       };
     }
 

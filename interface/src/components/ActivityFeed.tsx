@@ -4,6 +4,8 @@ import { ago } from '../lib/time';
 import { t } from '../i18n';
 import { visitorColors } from '../lib/visitors';
 import { FeedRow, FeedChip, FeedEmpty, RowTime, KindIcon } from './FeedRow';
+import { checkoutProblemSummary } from '../lib/checkoutProblem';
+import { CheckoutProblemHelp } from './CheckoutProblemHelp';
 
 /** "/products/the-snow-board" -> "The Snow Board"; "/collections/sale" ->
  *  "Sale collection"; "/" -> "Home page". Falls back to the tidied last
@@ -47,6 +49,8 @@ export const prettyDetail = (kind: string, detail: string): string => {
     case 'PAGE_VIEW':
     case 'COLLECT':
       return humanizePath(d);
+    case 'CHECKOUT_ERROR':
+      return checkoutProblemSummary(d);
     case 'ORDER_PLACED': {
       // "$480.00 1 item The Collection Snowboard" -> "$480.00 · The Collection Snowboard"
       const m = d.match(/^\$?([\d.,]+)\s+\d+\s+items?\s+(.+)$/i);
@@ -60,7 +64,9 @@ export const prettyDetail = (kind: string, detail: string): string => {
 function Row({ b, session, visitorColor }: { b: Broadcast; session: Broadcast[]; visitorColor?: string }) {
   const [open, setOpen] = useState(false);
   const detail = prettyDetail(b.kind, b.detail);
-  const canExpand = !!b.visitor && session.length > 1;
+  const isProblem = b.kind === 'CHECKOUT_ERROR';
+  // A problem row always opens: the explanation is the point of it.
+  const canExpand = isProblem || (!!b.visitor && session.length > 1);
 
   return (
     <FeedRow
@@ -77,7 +83,12 @@ function Row({ b, session, visitorColor }: { b: Broadcast; session: Broadcast[];
         </>
       }
     >
-      {open && (
+      {open && isProblem && (
+        <div style={{ padding: '0 12px 10px 30px' }}>
+          <CheckoutProblemHelp detail={b.detail} />
+        </div>
+      )}
+      {open && session.length > 1 && (
         <div style={{ padding: '0 12px 10px 30px' }}>
           <div style={{ fontSize: '11px', fontWeight: 700, color: '#9498a0', margin: '0 0 6px', letterSpacing: '0.04em' }}>
             {t('feedVisitorPath').toUpperCase()}
