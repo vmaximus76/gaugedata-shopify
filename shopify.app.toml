@@ -18,6 +18,14 @@ prefix = "apps"
 # for its ownership-verification key file. Without this there's no way to
 # host that file on a domain GaugeData doesn't control.
 
+[network_access]
+# Required by Shopify from 2026-12-08 for apps with a theme app extension or
+# app proxy. The tracker embed (gaugedata-tracker.js) and the orders pixel
+# both talk only to the daemon. Shopify serves the tracker JS itself and the
+# app proxy only returns a plain-text IndexNow key, so neither needs an entry.
+# The storefront never links customers off-site, so no navigation hosts.
+allowed_sources = [ "https://api.gaugedata.app" ]
+
 [webhooks]
 # 2025-01's support window ended January 1, 2026 -- also stale, same issue
 # as shopify_client.rs's SHOPIFY_API_VERSION.
