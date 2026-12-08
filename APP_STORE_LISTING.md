@@ -75,14 +75,14 @@ Alternates:
 The form gives you 500, not 2000. No links, no formatting, no statistics, no
 testimonials — the field rejects the first two and reviewers reject the rest.
 
-> A lot of new stores don't show up on Google yet, and most visitors leave without
-> buying. GaugeData checks whether your store is in Google search and walks you
-> through getting it listed. Scout can write missing product descriptions and image
-> alt text, and it lets you know when a product page stops loading. You can also
-> watch what visitors are looking at as they browse and put a discount on that page
-> while they're still there, with a countdown.
+> If your store isn't on Google yet, people searching for what you sell can't find
+> it, and a visitor who isn't sure can leave in a minute. GaugeData checks whether
+> your store is in Google search and walks you through getting it listed. Scout can
+> write missing product descriptions and image alt text, and it lets you know when a
+> product page stops loading. You can also watch what visitors are looking at as they
+> browse and put a discount on that page while they're still there, with a countdown.
 
-*(446 characters)*
+*(494 characters; no statistics or data claims, per requirement 4.3)*
 
 ---
 
