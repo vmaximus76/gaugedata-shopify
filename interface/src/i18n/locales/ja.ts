@@ -5,7 +5,7 @@ export default {
   "subtitle": "あなたのストアをライブで — そして次の一手。",
   "navNow": "現在",
   "navScout": "ライブスカウト",
-  "navAction": "リアルタイム操作",
+  "navAction": "ライブ割引",
   "previewTitle": "プレビュー",
   "previewBody": "Shopify 管理画面で GaugeData を開くと、ここにストアのライブ数値が表示されます。",
   "exportMenu": "エクスポート",

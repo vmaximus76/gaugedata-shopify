@@ -721,6 +721,16 @@ pub fn dispatch(mut request: Request, state: &AppState) {
                 .map(Response::from_data)
         }
 
+        (Method::Get, "/app/billing") => {
+            billing::handle_app_billing(&mut request, &state.config, &state.db, &state.shopify)
+                .map(Response::from_data)
+        }
+
+        (Method::Post, "/app/billing/cancel") => {
+            billing::handle_app_billing_cancel(&mut request, &state.config, &state.db, &state.shopify)
+                .map(Response::from_data)
+        }
+
         (Method::Get, "/billing/confirm") => {
             let query = request.url().split_once('?').map(|(_, q)| q).unwrap_or("");
             billing::handle_confirm(query, &state.config)

@@ -1824,6 +1824,28 @@ impl Db {
         Ok(())
     }
 
+    /// Writes a shop's billing state directly, keyed by shop id. `set_shop_billing`
+    /// is the counterpart to `sync_subscription_status` for reconciliation:
+    /// Shopify's `currentAppInstallation { activeSubscriptions }` answer is
+    /// keyed by the shop, not by a subscription gid we may never have stored
+    /// (an approval that predates our webhook registration), and it carries
+    /// the plan's display name, which the webhook alone never persists into
+    /// `shops.plan_name` -- the pricing page reads that column.
+    pub fn set_shop_billing(
+        &self,
+        shop_id: i64,
+        billing_status: &str,
+        plan_name: Option<&str>,
+        now: i64,
+    ) -> rusqlite::Result<()> {
+        let conn = self.0.lock().unwrap();
+        conn.execute(
+            "UPDATE shops SET billing_status = ?1, plan_name = ?2, updated_at = ?3 WHERE id = ?4",
+            params![billing_status, plan_name, now, shop_id],
+        )?;
+        Ok(())
+    }
+
     /// Persists the outcome of a successful usage-overage report to Shopify:
     /// the new cumulative event count already accounted for, and the new
     /// running balance charged this cycle.

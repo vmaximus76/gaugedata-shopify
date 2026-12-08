@@ -39,9 +39,15 @@ pub struct Config {
     /// and the console never shows the Google button and the route refuses.
     pub google_client_id: String,
     pub google_client_secret: String,
-    /// Passed as `test: true` on every `appSubscriptionCreate` call so dev-store
-    /// billing never charges real money. Must be flipped to `false` (via
-    /// `BILLING_TEST_MODE=false`) before App Store listing submission.
+    /// Passed as `test` on every `appSubscriptionCreate` call. Defaults to
+    /// `false`, and must stay false in production: charges created on a
+    /// development store are test charges automatically, so nothing real can
+    /// ever be billed there -- but a production store must always create a
+    /// REAL charge. The previous default (`true` when the env var was unset)
+    /// silently shipped test-only billing to production, where a test
+    /// subscription can never actually charge the merchant. Set
+    /// `BILLING_TEST_MODE=true` only for deliberate local billing-flow
+    /// experiments.
     pub billing_test_mode: bool,
     /// Stripe, for the standalone SKU. Empty until set, and everything
     /// billing-related says so plainly rather than half-working: a shop must
@@ -127,8 +133,8 @@ impl Config {
 
         let billing_test_mode = env::var("BILLING_TEST_MODE")
             .ok()
-            .map(|v| v != "false")
-            .unwrap_or(true);
+            .map(|v| v == "true")
+            .unwrap_or(false);
 
         Config {
             port,

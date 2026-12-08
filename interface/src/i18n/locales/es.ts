@@ -5,7 +5,7 @@ export default {
   "subtitle": "Tu tienda, en vivo — y qué hacer.",
   "navNow": "Ahora",
   "navScout": "Live Scout",
-  "navAction": "Acción en tiempo real",
+  "navAction": "Descuento en vivo",
   "previewTitle": "Vista previa",
   "previewBody": "Abre GaugeData en tu panel de Shopify para ver aquí los números en vivo de tu tienda.",
   "exportMenu": "Exportar",

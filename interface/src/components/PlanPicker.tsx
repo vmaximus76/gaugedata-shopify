@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BlockStack, Text, Button, InlineGrid, Badge, ButtonGroup } from '@shopify/polaris';
 import { authenticatedFetch } from '../lib/authenticatedFetch';
 import { t } from '../i18n';
@@ -19,10 +19,55 @@ const PLANS = [
   { key: 'pro', name: 'Pro', price: '$79', yearlyPrice: '$790' },
 ] as const;
 
+type Plan = (typeof PLANS)[number];
+
 export const PlanPicker = () => {
   const [busyPlan, setBusyPlan] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [yearly, setYearly] = useState(false);
+  // Shopify's name for the shop's one active subscription ("Starter",
+  // "Growth (yearly)", ...), or null when there is none. Read live from the
+  // daemon, which reconciles against Shopify on every call -- so approve,
+  // decline, cancel, and reinstall all land here within one page load.
+  // While unknown, plans stay selectable: a locked-out page is worse than a
+  // briefly stale one, and the daemon re-checks against Shopify on every
+  // subscribe anyway.
+  const [currentPlanName, setCurrentPlanName] = useState<string | null>(null);
+
+  const applyBilling = (data: unknown) => {
+    const billing = data as { status?: string; planName?: string } | null;
+    setCurrentPlanName(
+      billing && billing.status === 'active' && typeof billing.planName === 'string' && billing.planName
+        ? billing.planName
+        : null,
+    );
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const response = await authenticatedFetch(`${DAEMON_URL}/app/billing`);
+        const data = await response.json().catch(() => null);
+        if (!cancelled) applyBilling(data);
+      } catch {
+        // Leave the plans selectable -- see the state note above.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const refreshCurrentPlan = async () => {
+    try {
+      const response = await authenticatedFetch(`${DAEMON_URL}/app/billing`);
+      const data = await response.json().catch(() => null);
+      applyBilling(data);
+    } catch {
+      // keep showing whatever we had; the next page load reconciles again
+    }
+  };
 
   const subscribe = async (plan: string) => {
     setBusyPlan(plan);
@@ -49,21 +94,69 @@ export const PlanPicker = () => {
     }
   };
 
+  const cancelSubscription = async () => {
+    setBusyPlan('__cancel__');
+    setError(null);
+    try {
+      const response = await authenticatedFetch(`${DAEMON_URL}/app/billing/cancel`, {
+        method: 'POST',
+      });
+      if (!response.ok) throw new Error('cancel failed');
+      // Shopify's cancel is immediate -- re-read so the plans unlock at once.
+      await refreshCurrentPlan();
+    } catch {
+      setError('Could not cancel right now -- reload the page and try again.');
+    } finally {
+      setBusyPlan(null);
+    }
+  };
+
+  // A card is the current one when Shopify's subscription name matches the
+  // plan's monthly name or its yearly name ("Starter" / "Starter (yearly)").
+  const isCurrentCard = (plan: Plan) =>
+    currentPlanName === plan.name || currentPlanName === `${plan.name} (yearly)`;
+
   return (
     <BlockStack gap="400">
-      <div
-        style={{
-          background: '#f1f8f4',
-          border: '1px solid #1f9d55',
-          borderRadius: '10px',
-          padding: '11px 14px',
-          fontSize: '13.5px',
-          fontWeight: 600,
-          color: '#12633a',
-        }}
-      >
-        {t('planTrial')}
-      </div>
+      {currentPlanName ? (
+        <div
+          style={{
+            background: '#f1f8f4',
+            border: '1px solid #1f9d55',
+            borderRadius: '10px',
+            padding: '11px 14px',
+            fontSize: '13.5px',
+            fontWeight: 600,
+            color: '#12633a',
+          }}
+        >
+          Your current plan: {currentPlanName}
+          <div style={{ marginTop: '6px' }}>
+            <Button
+              variant="plain"
+              tone="critical"
+              loading={busyPlan === '__cancel__'}
+              onClick={cancelSubscription}
+            >
+              Cancel subscription
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <div
+          style={{
+            background: '#f1f8f4',
+            border: '1px solid #1f9d55',
+            borderRadius: '10px',
+            padding: '11px 14px',
+            fontSize: '13.5px',
+            fontWeight: 600,
+            color: '#12633a',
+          }}
+        >
+          {t('planTrial')}
+        </div>
+      )}
       <Text as="p" variant="bodyMd">
         {t('planIntro')}
       </Text>
@@ -83,12 +176,13 @@ export const PlanPicker = () => {
             plan.key === 'starter' ? 'planStarterIncluded' : plan.key === 'growth' ? 'planGrowthIncluded' : 'planProIncluded';
           // The daemon's yearly plans are keyed `<key>_annual`.
           const planKey = yearly ? `${plan.key}_annual` : plan.key;
+          const current = isCurrentCard(plan);
           return (
             <div
               key={plan.key}
               style={{
                 background: '#ffffff',
-                border: '1px solid #e3e3e3',
+                border: current ? '1px solid #1f7ad4' : '1px solid #e3e3e3',
                 borderRadius: '12px',
                 padding: '16px',
               }}
@@ -98,7 +192,11 @@ export const PlanPicker = () => {
                   <Text as="h3" variant="headingSm">
                     {plan.name}
                   </Text>
-                  {plan.key === 'growth' && <Badge tone="success">{t('planPopular')}</Badge>}
+                  {current ? (
+                    <Badge tone="info">Current plan</Badge>
+                  ) : (
+                    plan.key === 'growth' && <Badge tone="success">{t('planPopular')}</Badge>
+                  )}
                 </InlineGrid>
                 <Text as="p" variant="headingLg" numeric>
                   {yearly ? plan.yearlyPrice : plan.price}
@@ -121,11 +219,11 @@ export const PlanPicker = () => {
                 <Button
                   variant={plan.key === 'growth' ? 'primary' : 'secondary'}
                   loading={busyPlan === planKey}
-                  disabled={busyPlan !== null && busyPlan !== planKey}
+                  disabled={current || (busyPlan !== null && busyPlan !== planKey)}
                   fullWidth
                   onClick={() => subscribe(planKey)}
                 >
-                  {t('planChoose')}
+                  {current ? 'Current plan' : t('planChoose')}
                 </Button>
               </BlockStack>
             </div>

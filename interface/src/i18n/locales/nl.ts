@@ -5,7 +5,7 @@ export default {
   "subtitle": "Je winkel, live — en wat je moet doen.",
   "navNow": "Nu",
   "navScout": "Live Scout",
-  "navAction": "Realtime actie",
+  "navAction": "Live korting",
   "previewTitle": "Voorbeeld",
   "previewBody": "Open GaugeData in je Shopify-beheer om hier de livecijfers van je winkel te zien.",
   "exportMenu": "Exporteren",

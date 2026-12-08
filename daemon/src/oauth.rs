@@ -328,6 +328,14 @@ pub fn handle_callback(
         client,
     );
 
+    // Best-effort: if the shop already holds a live subscription on
+    // Shopify's side -- a reinstall, or an approval that landed while our
+    // webhook registration didn't exist yet -- pull its status in now, so
+    // the pricing page shows the current plan on the very first load
+    // instead of three "Start free trial" buttons. That mismatch is the
+    // exact miss App Store review requirement 1.2.2 failed this app for.
+    billing::reconcile_subscription_status(&shop_row, db, client);
+
     Ok(shop_row)
 }
 

@@ -418,6 +418,250 @@ pub fn handle_subscription_update_webhook(
     Ok(b"OK".to_vec())
 }
 
+// ---------------------------------------------------------------------------
+// Dashboard billing state (requirement 1.2.2)
+//
+// Shopify is the source of truth for what the merchant is subscribed to. The
+// Pricing page asks this daemon for the live truth on every load, and the
+// daemon answers from Shopify itself (not from the cached shops row), so an
+// approved, declined, cancelled, or expired subscription -- and a reinstall,
+// which starts with no subscription at all -- is reflected the moment the
+// page renders. The app_subscriptions/update webhook accelerates the same
+// sync for server-side consumers; this page-load reconciliation is what
+// keeps the dashboard itself always honest.
+// ---------------------------------------------------------------------------
+
+/// What `GET /app/billing` returns to the dashboard.
+#[derive(serde::Serialize)]
+pub struct BillingState {
+    /// "active" when the shop holds at least one live subscription.
+    pub status: String,
+    /// Shopify's name for the current subscription ("Starter",
+    /// "Growth (yearly)", ...). None when there is no active subscription.
+    #[serde(rename = "planName")]
+    pub plan_name: Option<String>,
+}
+
+/// A subscription Shopify currently reports as active for this installation.
+struct LiveSubscription {
+    gid: String,
+    name: String,
+    created_at: String,
+}
+
+fn fetch_active_subscriptions(
+    shop: &Shop,
+    client: &ShopifyClient,
+) -> Result<Vec<LiveSubscription>, AppError> {
+    // activeSubscriptions is a plain list in Shopify's schema, not a
+    // connection: it takes no pagination arguments. Passing `first` here
+    // gets the whole query rejected, which used to silently read as "no
+    // subscriptions" and wipe the shop's cached plan on every page load.
+    const QUERY: &str = r#"
+        query ActiveSubscriptions {
+          currentAppInstallation {
+            activeSubscriptions {
+              id
+              name
+              status
+              createdAt
+            }
+          }
+        }
+    "#;
+
+    let response = client
+        .graphql(&shop.shop_domain, &shop.access_token, QUERY, serde_json::json!({}))
+        .map_err(|e| AppError::Internal(format!("billing GraphQL call failed: {e}")))?;
+
+    // Shopify answers a rejected query with HTTP 200, an "errors" array,
+    // and no "data". That must never be mistaken for "no subscriptions":
+    // treating it as an empty list would overwrite the shop's cached plan
+    // with "none" on every page load. Surface it as a real error so the
+    // caller keeps the cached billing row and the problem shows up in logs.
+    if response["errors"]
+        .as_array()
+        .map_or(false, |errs| !errs.is_empty())
+    {
+        return Err(AppError::Internal(format!(
+            "activeSubscriptions query rejected by Shopify: {}",
+            response["errors"]
+        )));
+    }
+    if response["data"]["currentAppInstallation"].is_null() {
+        return Err(AppError::Internal(
+            "activeSubscriptions query returned no installation data".into(),
+        ));
+    }
+
+    let subs = response["data"]["currentAppInstallation"]["activeSubscriptions"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default();
+
+    let mut live: Vec<LiveSubscription> = subs
+        .iter()
+        .filter_map(|sub| {
+            Some(LiveSubscription {
+                gid: sub["id"].as_str()?.to_string(),
+                name: sub["name"].as_str().unwrap_or("").to_string(),
+                created_at: sub["createdAt"].as_str().unwrap_or("").to_string(),
+            })
+        })
+        .collect();
+
+    // Newest approval first. ISO-8601 timestamps order chronologically as
+    // plain strings, so no date parsing is needed.
+    live.sort_by(|a, b| b.created_at.cmp(&a.created_at));
+
+    Ok(live)
+}
+
+/// Cancels one subscription immediately. Shopify's `appSubscriptionCancel`
+/// has no notice period -- the charge stops right away, which is what both
+/// the dashboard's cancel button and a plan switch expect.
+fn cancel_subscription_by_gid(
+    shop: &Shop,
+    client: &ShopifyClient,
+    subscription_gid: &str,
+) -> Result<(), AppError> {
+    const MUTATION: &str = r#"
+        mutation AppSubscriptionCancel($id: ID!) {
+          appSubscriptionCancel(id: $id) {
+            appSubscription { id }
+            userErrors { field message }
+          }
+        }
+    "#;
+
+    let variables = serde_json::json!({ "id": subscription_gid });
+
+    let response = client
+        .graphql(&shop.shop_domain, &shop.access_token, MUTATION, variables)
+        .map_err(|e| AppError::Internal(format!("cancel GraphQL call failed: {e}")))?;
+
+    let user_errors = response["data"]["appSubscriptionCancel"]["userErrors"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default();
+    if !user_errors.is_empty() {
+        return Err(AppError::Internal(format!(
+            "Shopify subscription cancel error: {user_errors:?}"
+        )));
+    }
+
+    Ok(())
+}
+
+/// `GET /app/billing` -- the Pricing page's source of truth, authenticated
+/// with an App Bridge session token (never the storefront tracking token).
+/// Reconciles against Shopify on every call, then reports the result.
+pub fn handle_app_billing(
+    request: &mut Request,
+    config: &Config,
+    db: &Db,
+    client: &ShopifyClient,
+) -> Result<Vec<u8>, AppError> {
+    let shop = crate::telemetry::authenticate_session_token(request, db, config)?;
+
+    reconcile_subscription_status(&shop, db, client);
+
+    let row = db
+        .find_shop_by_domain(&shop.shop_domain)?
+        .ok_or_else(|| AppError::Internal("shop row vanished mid-request".into()))?;
+
+    let active = row.billing_status.as_deref() == Some("active");
+
+    serde_json::to_vec(&BillingState {
+        status: if active {
+            "active".to_string()
+        } else {
+            "none".to_string()
+        },
+        plan_name: if active { row.plan_name.clone() } else { None },
+    })
+    .map_err(|e| AppError::Internal(format!("failed to serialize billing state: {e}")))
+}
+
+/// `POST /app/billing/cancel` -- the Pricing page's cancel button. Cancels
+/// every active subscription the shop holds, immediately, and marks the shop
+/// as having no plan so the next render shows selectable plans again. This
+/// is the half of requirement 1.2.2 a dashboard cannot demonstrate without
+/// the button: accept a charge, cancel it, and subscribe again.
+pub fn handle_app_billing_cancel(
+    request: &mut Request,
+    config: &Config,
+    db: &Db,
+    client: &ShopifyClient,
+) -> Result<Vec<u8>, AppError> {
+    let shop = crate::telemetry::authenticate_session_token(request, db, config)?;
+
+    for sub in fetch_active_subscriptions(&shop, client)? {
+        cancel_subscription_by_gid(&shop, client, &sub.gid)?;
+        db.sync_subscription_status(&sub.gid, "canceled", now_secs())?;
+    }
+
+    // Shopify's cancel is immediate, so nothing active can remain. Write the
+    // shops row directly as well, so the very next read sees "no plan" even
+    // if a follow-up reconciliation call were to fail.
+    db.set_shop_billing(shop.id, "none", None, now_secs())?;
+
+    serde_json::to_vec(&serde_json::json!({ "ok": true }))
+        .map_err(|e| AppError::Internal(format!("failed to serialize cancel response: {e}")))
+}
+
+/// Shopify is the source of truth, so the local shops row is only a cache:
+/// every dashboard billing read reconciles first. A cancelled or expired
+/// plan, a plan switched by approving a second subscription, and a
+/// reinstall that starts with none, all land here. Best-effort -- on failure
+/// the stale row stays and the next page load retries.
+pub fn reconcile_subscription_status(shop: &Shop, db: &Db, client: &ShopifyClient) {
+    if let Err(e) = try_reconcile_subscription_status(shop, db, client) {
+        tracing::warn!(
+            shop_domain = %shop.shop_domain,
+            error = %e,
+            "billing reconciliation failed; keeping cached billing row"
+        );
+    }
+}
+
+fn try_reconcile_subscription_status(
+    shop: &Shop,
+    db: &Db,
+    client: &ShopifyClient,
+) -> Result<(), AppError> {
+    let subs = fetch_active_subscriptions(shop, client)?;
+
+    // Approving a second plan while one is still running (a plan switch)
+    // leaves two active subscriptions. Keep the newest -- the one the
+    // merchant approved last -- and cancel the rest, so exactly one plan is
+    // ever current and Shopify stops billing the superseded one.
+    for older in subs.iter().skip(1) {
+        if let Err(e) = cancel_subscription_by_gid(shop, client, &older.gid) {
+            tracing::warn!(
+                subscription = %older.gid,
+                error = %e,
+                "failed to cancel superseded subscription during plan switch"
+            );
+        } else {
+            db.sync_subscription_status(&older.gid, "canceled", now_secs())?;
+        }
+    }
+
+    match subs.first() {
+        Some(current) => {
+            let name = current.name.trim();
+            let name = if name.is_empty() { None } else { Some(name) };
+            db.set_shop_billing(shop.id, "active", name, now_secs())?;
+        }
+        None => {
+            db.set_shop_billing(shop.id, "none", None, now_secs())?;
+        }
+    }
+
+    Ok(())
+}
+
 /// Pure calculation of whether a new usage-overage charge should be reported
 /// to Shopify, and how much. `None` means nothing new to charge -- either no
 /// new events since the last check, still within quota, or already at the

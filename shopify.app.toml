@@ -33,6 +33,12 @@ api_version = "2026-07"
 compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
 uri = "https://api.gaugedata.app/webhooks/compliance"
 
+# Billing status changes (approved, declined, cancelled, expired) must be
+# declared here too: `shopify app deploy` registers exactly what this file
+# lists, and without this block Shopify never delivers the topic reliably
+# no matter what the daemon registers via the API at install time. Same
+# path the daemon's own registration uses, so one route serves both.
+
 [access_scopes]
 scopes = "read_products,write_products,write_discounts,write_pixels,read_customer_events"
 # write_discounts backs "Send a special": a real, automatic, no-code

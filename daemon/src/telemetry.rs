@@ -25,6 +25,40 @@ const PACKET_MAGIC: u32 = 0x4741_5547; // "GAUG", unchanged from the original wi
 // longer stored payload doesn't break it either way.
 const INGEST_MAX_LEN: u64 = 256;
 
+/// The web pixel and the theme-app-extension tracker can both report the
+/// same page load (the pixel has no way to detect the tracker: it runs in
+/// a sandbox without the page's localStorage). One page load must be one
+/// PAGE_VIEW, so the first event for a (shop, browser, path) key wins and
+/// the other source's copy inside this window is dropped. Browsers differ
+/// by User-Agent, so two real shoppers on the same product at the same
+/// moment still count separately; a keyed map entry just expires.
+const PAGE_VIEW_DEDUP_WINDOW_MS: i64 = 15_000;
+
+fn is_duplicate_page_view(shop_id: i64, path: &str, user_agent: Option<&str>, now: i64) -> bool {
+    use std::collections::HashMap;
+    use std::sync::{Mutex, OnceLock};
+
+    type Seen = HashMap<(i64, String, String), i64>;
+    static SEEN: OnceLock<Mutex<Seen>> = OnceLock::new();
+
+    let ua = user_agent.unwrap_or("").chars().take(80).collect::<String>();
+    let seen = SEEN.get_or_init(|| Mutex::new(HashMap::new()));
+    let mut map = seen.lock().unwrap();
+    // Bound the map: entries older than the window are dead weight, and a
+    // long-lived daemon seeing steady traffic would otherwise grow forever.
+    if map.len() > 10_000 {
+        map.retain(|_, t| now - *t < PAGE_VIEW_DEDUP_WINDOW_MS);
+    }
+    let key = (shop_id, ua, path.to_string());
+    match map.get(&key) {
+        Some(t) if now - *t < PAGE_VIEW_DEDUP_WINDOW_MS => true,
+        _ => {
+            map.insert(key, now);
+            false
+        }
+    }
+}
+
 /// `POST /` -- ingests one telemetry event for the shop identified by the
 /// `X-Gauge-Shop-Token` header. Replaces the old single-slot `dead_drop.bin`
 /// overwrite with a real, shop-scoped `events` row.
@@ -77,6 +111,18 @@ pub fn handle_ingest(
             buffer.clone()
         }
     };
+
+    // Pixel + tracker both report the same page load; keep only the first
+    // copy per (shop, browser, path) inside the dedup window (module doc on
+    // is_duplicate_page_view).
+    let final_raw = String::from_utf8_lossy(&final_payload);
+    let parsed = parse_event_payload(final_raw.trim_end_matches('\0'));
+    if parsed.kind == "PAGE_VIEW"
+        && is_duplicate_page_view(shop.id, &parsed.detail, user_agent.as_deref(), now_millis())
+    {
+        return Ok(b"ACK".to_vec());
+    }
+
     db.insert_event_with_context(
         shop.id,
         &final_payload,
@@ -296,13 +342,26 @@ pub fn handle_app_events(request: &Request, db: &Db, config: &Config) -> Result<
     // Full-history paging: `before=<id>` returns the page older than that
     // event; `kind=PAGE_VIEW` filters. Events are never deleted, so the
     // merchant can always drill all the way back.
-    let events = match (before_id, kind.as_deref()) {
+        let events = match (before_id, kind.as_deref()) {
         (Some(before), Some(k)) => db.events_before_filtered(shop.id, before, k, limit)?,
         (Some(before), None) => db.events_before(shop.id, before, limit)?,
         (None, Some(k)) => db.recent_events_filtered(shop.id, k, limit)?,
         (None, None) => db.recent_events_activity(shop.id, limit)?,
     };
 
+    // Your own actions (discounts you created) are not visitors. They already
+    // live in the Real-Time Action audit log; keep them out of the live feed
+    // so it only ever shows what shoppers did.
+    let events: Vec<_> = match kind.as_deref() {
+        Some(_) => events,
+        None => events
+            .into_iter()
+            .filter(|e| {
+                let raw = String::from_utf8_lossy(&e.payload);
+                parse_event_payload(raw.trim_end_matches('\0')).kind != "DISCOUNT_CREATED"
+            })
+            .collect(),
+    };
     // Each event is expanded into the fields the activity feed shows, so the
     // dashboard never has to parse the packed payload itself.
     let items: Vec<serde_json::Value> = events
