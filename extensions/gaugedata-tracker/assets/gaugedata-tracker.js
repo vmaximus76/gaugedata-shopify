@@ -116,6 +116,22 @@
         showOfferBanner(config.offer);
       }
 
+      // Keep the banner in step with the merchant: show it within seconds of
+      // a special starting, and drop it when one stops, on pages already open.
+      setInterval(function () {
+        fetch(ENDPOINT + '/storefront/config?shop=' + encodeURIComponent(SHOP), {
+          headers: { 'ngrok-skip-browser-warning': 'true' },
+        })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (c) {
+            if (!c) return;
+            var o = c.offer;
+            if (current && (!offerApplies(o) || o.expiresAt !== current.expiresAt)) current.teardown();
+            if (!current && offerApplies(o)) showOfferBanner(o);
+          })
+          .catch(function () {});
+      }, 10000);
+
       // --- page view (after load so speed metrics elsewhere are settled) ---
       // Path gives the dashboard feed real detail ("/products/the-complete-snowboard");
       // truncated server-side to the 40-byte payload contract.
@@ -191,6 +207,12 @@
     var s = totalSec % 60;
     if (h > 0) return h + 'h ' + (m < 10 ? '0' : '') + m + 'm';
     return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  var current = null;
+
+  function offerApplies(o) {
+    return !!(o && o.headline && (!o.targetPath || location.pathname === o.targetPath));
   }
 
   function fallbackCopy(t) {
@@ -276,6 +298,7 @@
 
       function teardown() {
         for (var i = 0; i < timers.length; i++) clearInterval(timers[i]);
+        current = null;
         bar.remove();
         document.body.style[atTop ? 'marginTop' : 'marginBottom'] = '';
       }
@@ -319,19 +342,7 @@
 
       updateMeta();
       timers.push(setInterval(updateMeta, 1000));
-
-      // Take the banner down soon after the merchant stops the special,
-      // without waiting for the next page load.
-      timers.push(setInterval(function () {
-        fetch(ENDPOINT + '/storefront/config?shop=' + encodeURIComponent(SHOP), {
-          headers: { 'ngrok-skip-browser-warning': 'true' },
-        })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (c) {
-            if (c && (!c.offer || !c.offer.headline || c.offer.expiresAt !== offer.expiresAt)) teardown();
-          })
-          .catch(function () {});
-      }, 10000));
+      current = { expiresAt: offer.expiresAt, teardown: teardown };
     } catch (e) {
       /* never break the storefront over a banner */
     }
