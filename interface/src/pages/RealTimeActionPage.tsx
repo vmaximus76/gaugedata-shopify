@@ -2,7 +2,6 @@ import { useState, useCallback, type ReactNode } from 'react';
 import { Layout, BlockStack, Text, Button, TextField, Select, Tooltip, Icon } from '@shopify/polaris';
 import { InfoIcon } from '@shopify/polaris-icons';
 import { authenticatedFetch } from '../lib/authenticatedFetch';
-import { auditLine } from '../lib/audit';
 import { useAudit, useLiveDiscount } from '../hooks/useControl';
 import { Section } from '../components/Section';
 import { ActionLog } from '../components/ActionLog';
