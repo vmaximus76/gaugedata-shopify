@@ -29,7 +29,7 @@ Partner Dashboard → **Apps** → GaugeData → **Distribution** → **Manage l
 | Key benefits / feature list | §5 | 3–5 items, **80 characters each**, no empties |
 | Demo store URL | `gaugedata-dev.myshopify.com` — the password page is bypassed for listing demo links, see §7 | — |
 | Privacy policy URL | `https://api.gaugedata.app/privacy` | — |
-| Pricing | set under **Pricing** (plans + 3-day trial come from the Billing API); add a one-line pricing summary in the listing | see §7 |
+| Pricing | set under **Pricing** (plans + 7-day trial come from the Billing API); add a one-line pricing summary in the listing | see §7 |
 | Languages | §7 | — |
 | Search terms | §7 | — |
 
@@ -142,8 +142,8 @@ speed, visitor count, checkout success, and a feed of recent store activity."*
 
 - **Category:** Store management → Analytics. Subcategory: Marketing.
 - **Pricing:** plans come from the Billing API — Starter $19 / Growth $39 /
-  Pro $79 per 30 days, each with a **3-day free trial**. Listing pricing line:
-  *"From $19/mo. 3-day free trial. Only cart & checkout events count toward
+  Pro $79 per 30 days, each with a **7-day free trial**. Listing pricing line:
+  *"From $19/mo. 7-day free trial. Only cart & checkout events count toward
   your plan — page views are always free."* (Limits: 1,000 / 10,000 / 50,000
   cart & checkout events per 30 days. Say "cart and checkout events," never
   "visits.")

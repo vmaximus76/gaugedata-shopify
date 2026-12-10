@@ -270,7 +270,7 @@ export default {
   // --- Pricing page --------------------------------------------------
   planIntro:
     'Pick a plan when you’re ready. It’s billed through Shopify on your regular invoice — no separate checkout — and you can change or cancel anytime.',
-  planTrial: 'Every plan starts with a 3-day free trial. Shopify doesn’t bill you until it’s over.',
+  planTrial: 'Every plan starts with a 7-day free trial. Shopify doesn’t bill you until it’s over.',
   planPer: '/ 30 days',
   planPerYear: '/ year',
   planMonthly: 'Monthly',

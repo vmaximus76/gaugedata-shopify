@@ -236,7 +236,7 @@ export default {
   "evDiscountCreated": "Sconto creato",
   "evOrderPlaced": "Ordine effettuato",
   "planIntro": "Scegli un piano quando sei pronto. Viene addebitato tramite Shopify sulla tua fattura abituale — nessun pagamento separato — e puoi cambiarlo o annullarlo quando vuoi.",
-  "planTrial": "Ogni piano inizia con 3 giorni di prova gratuita. Shopify non ti addebita nulla prima della fine.",
+  "planTrial": "Ogni piano inizia con 7 giorni di prova gratuita. Shopify non ti addebita nulla prima della fine.",
   "planPer": "/ 30 giorni",
   "planPopular": "Il più scelto",
   "planChoose": "Inizia la prova gratuita",

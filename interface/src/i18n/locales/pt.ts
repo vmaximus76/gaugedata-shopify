@@ -236,7 +236,7 @@ export default {
   "evDiscountCreated": "Desconto criado",
   "evOrderPlaced": "Pedido feito",
   "planIntro": "Escolha um plano quando estiver pronto. A cobrança é feita pelo Shopify na sua fatura normal — sem checkout separado — e você pode trocar ou cancelar quando quiser.",
-  "planTrial": "Todo plano começa com 3 dias de teste grátis. O Shopify não cobra nada antes disso terminar.",
+  "planTrial": "Todo plano começa com 7 dias de teste grátis. O Shopify não cobra nada antes disso terminar.",
   "planPer": "/ 30 dias",
   "planPopular": "Mais escolhido",
   "planChoose": "Começar teste grátis",

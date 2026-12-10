@@ -236,7 +236,7 @@ export default {
   "evDiscountCreated": "割引を作成",
   "evOrderPlaced": "注文が入りました",
   "planIntro": "準備ができたらプランをお選びください。お支払いは Shopify の通常の請求書にまとめられ、別途のお支払いはありません。いつでも変更・解約できます。",
-  "planTrial": "どのプランも3日間の無料トライアルから始まります。終わるまで Shopify から請求されることはありません。",
+  "planTrial": "どのプランも7日間の無料トライアルから始まります。終わるまで Shopify から請求されることはありません。",
   "planPer": "/ 30日",
   "planPopular": "一番人気",
   "planChoose": "無料で試す",

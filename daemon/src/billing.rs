@@ -58,7 +58,7 @@ impl PlanDefinition {
 
 /// Free trial length, in days, applied to the flat recurring charge of every
 /// plan. Shopify does not bill the merchant until the trial elapses.
-pub const TRIAL_DAYS: i64 = 3;
+pub const TRIAL_DAYS: i64 = 7;
 
 pub const PLANS: &[PlanDefinition] = &[
     PlanDefinition {

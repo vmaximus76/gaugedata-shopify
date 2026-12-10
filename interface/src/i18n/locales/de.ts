@@ -236,7 +236,7 @@ export default {
   "evDiscountCreated": "Rabatt erstellt",
   "evOrderPlaced": "Bestellung aufgegeben",
   "planIntro": "Wähle einen Tarif, wenn du so weit bist. Die Abrechnung läuft über Shopify auf deiner normalen Rechnung — kein separater Checkout — und du kannst jederzeit wechseln oder kündigen.",
-  "planTrial": "Jeder Tarif startet mit 3 Tagen kostenloser Testphase. Shopify berechnet dir nichts, bevor sie vorbei ist.",
+  "planTrial": "Jeder Tarif startet mit 7 Tagen kostenloser Testphase. Shopify berechnet dir nichts, bevor sie vorbei ist.",
   "planPer": "/ 30 Tage",
   "planPopular": "Am beliebtesten",
   "planChoose": "Kostenlos testen",

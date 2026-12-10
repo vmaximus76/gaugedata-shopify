@@ -236,7 +236,7 @@ export default {
   "evDiscountCreated": "Korting aangemaakt",
   "evOrderPlaced": "Bestelling geplaatst",
   "planIntro": "Kies een abonnement wanneer je er klaar voor bent. Het loopt via Shopify op je gewone factuur — geen aparte betaling — en je kunt altijd wisselen of opzeggen.",
-  "planTrial": "Elk abonnement begint met 3 dagen gratis proberen. Shopify brengt niets in rekening tot die voorbij zijn.",
+  "planTrial": "Elk abonnement begint met 7 dagen gratis proberen. Shopify brengt niets in rekening tot die voorbij zijn.",
   "planPer": "/ 30 dagen",
   "planPopular": "Meest gekozen",
   "planChoose": "Gratis proberen",

@@ -236,7 +236,7 @@ export default {
   "evDiscountCreated": "Remise créée",
   "evOrderPlaced": "Commande passée",
   "planIntro": "Choisissez un forfait quand vous êtes prêt. La facturation passe par Shopify sur votre facture habituelle — pas de paiement séparé — et vous pouvez changer ou annuler à tout moment.",
-  "planTrial": "Chaque forfait commence par un essai gratuit de 3 jours. Shopify ne vous facture rien avant la fin.",
+  "planTrial": "Chaque forfait commence par un essai gratuit de 7 jours. Shopify ne vous facture rien avant la fin.",
   "planPer": "/ 30 jours",
   "planPopular": "Le plus choisi",
   "planChoose": "Commencer l’essai gratuit",
