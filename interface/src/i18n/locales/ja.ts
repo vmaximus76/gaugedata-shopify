@@ -192,7 +192,7 @@ export default {
   "discountTypeHelp": "「自動」はチェックアウト時にひとりでに適用され、来訪者は何も入力しません。「コード」は来訪者が自分で入力する方式で、SNS やメール、対面で配るのに向いています。",
   "discountTypeAutomatic": "自動的に、コードなし",
   "discountTypeCode": "来訪者が入力するコードで",
-  "discountCodeLabel": "コード（任意）",
+  "discountCodeLabel": "カスタム割引コード（任意）",
   "discountCodeHelp": "英数字のみ。空欄のままにすると、こちらで生成します。",
   "discountCodePlaceholder": "FLASH20",
   "scopeLabel": "適用範囲",

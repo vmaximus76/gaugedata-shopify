@@ -174,7 +174,7 @@ export default {
   discountTypeHelp: 'Automatic applies on its own at checkout — nothing for shoppers to type. A code means shoppers enter it themselves — good for handing out on social, email, or in person.',
   discountTypeAutomatic: 'Automatically, no code',
   discountTypeCode: 'With a code shoppers enter',
-  discountCodeLabel: 'Code (optional)',
+  discountCodeLabel: 'Custom Discount Code (optional)',
   discountCodeHelp: 'Letters and numbers only. Leave blank and we’ll generate one.',
   discountCodePlaceholder: 'FLASH20',
   scopeLabel: 'Apply to',

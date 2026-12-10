@@ -71,6 +71,7 @@ function StepCard({
   children: ReactNode;
 }) {
   const accent = done || current ? C.green : '#c9ccd1';
+  const ring = done || current ? C.green : '#b5b9bf';
   return (
     <div
       style={{
@@ -92,8 +93,8 @@ function StepCard({
           height: '30px',
           borderRadius: '50%',
           background: done ? C.green : '#ffffff',
-          border: `2px solid ${C.green}`,
-          color: done ? '#fff' : C.green,
+          border: `1px solid ${ring}`,
+          color: done ? '#fff' : ring,
           boxSizing: 'border-box',
           fontSize: '14px',
           fontWeight: 800,

@@ -192,7 +192,7 @@ export default {
   "discountTypeHelp": "Automático se aplica solo al pagar — los visitantes no tienen que escribir nada. Un código significa que lo introducen ellos mismos — útil para repartir en redes sociales, por correo o en persona.",
   "discountTypeAutomatic": "Automáticamente, sin código",
   "discountTypeCode": "Con un código que introducen",
-  "discountCodeLabel": "Código (opcional)",
+  "discountCodeLabel": "Código de descuento personalizado (opcional)",
   "discountCodeHelp": "Solo letras y números. Déjalo en blanco y generamos uno.",
   "discountCodePlaceholder": "FLASH20",
   "scopeLabel": "Aplicar a",

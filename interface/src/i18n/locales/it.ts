@@ -192,7 +192,7 @@ export default {
   "discountTypeHelp": "Automatico si applica da solo al checkout — i visitatori non devono digitare nulla. Con un codice sono loro a inserirlo — comodo da distribuire sui social, via email o di persona.",
   "discountTypeAutomatic": "Automaticamente, senza codice",
   "discountTypeCode": "Con un codice da inserire",
-  "discountCodeLabel": "Codice (facoltativo)",
+  "discountCodeLabel": "Codice sconto personalizzato (facoltativo)",
   "discountCodeHelp": "Solo lettere e numeri. Lascia vuoto e lo generiamo noi.",
   "discountCodePlaceholder": "FLASH20",
   "scopeLabel": "Applica a",

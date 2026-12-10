@@ -192,7 +192,7 @@ export default {
   "discountTypeHelp": "Automatisch geldt vanzelf bij het afrekenen — bezoekers hoeven niets in te typen. Met een code voeren bezoekers hem zelf in — handig om uit te delen via social media, e-mail of persoonlijk.",
   "discountTypeAutomatic": "Automatisch, zonder code",
   "discountTypeCode": "Met een code die bezoekers invoeren",
-  "discountCodeLabel": "Code (optioneel)",
+  "discountCodeLabel": "Eigen kortingscode (optioneel)",
   "discountCodeHelp": "Alleen letters en cijfers. Laat leeg en wij maken er een.",
   "discountCodePlaceholder": "FLASH20",
   "scopeLabel": "Toepassen op",

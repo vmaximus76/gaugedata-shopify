@@ -192,7 +192,7 @@ export default {
   "discountTypeHelp": "Automatisch greift von selbst im Checkout — Besucher müssen nichts eingeben. Ein Code heißt, Besucher geben ihn selbst ein — gut zum Verteilen über Social Media, E-Mail oder persönlich.",
   "discountTypeAutomatic": "Automatisch, ohne Code",
   "discountTypeCode": "Mit Code zum Eingeben",
-  "discountCodeLabel": "Code (optional)",
+  "discountCodeLabel": "Eigener Rabattcode (optional)",
   "discountCodeHelp": "Nur Buchstaben und Zahlen. Lass es leer und wir erzeugen einen.",
   "discountCodePlaceholder": "FLASH20",
   "scopeLabel": "Anwenden auf",
