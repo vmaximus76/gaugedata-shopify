@@ -151,3 +151,13 @@ ui-nav-menu { display: none; }
   color: #43474d;
 }
 .driver-popover.gd-tour .driver-popover-close-btn { color: #8c9196; }
+
+/* Live Discount "Create discount" button: larger text, even padding. */
+.gd-create-btn .Polaris-Button {
+  padding: 12px 28px;
+}
+.gd-create-btn .Polaris-Button__Text {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}

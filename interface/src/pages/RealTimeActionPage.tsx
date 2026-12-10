@@ -481,20 +481,11 @@ export function RealTimeActionPage() {
                     {specialMsg || (canSubmit ? t('discountReady') : t('discountResultEmpty'))}
                   </Text>
                 </div>
-                <Button variant="primary" size="large" onClick={sendSpecial} disabled={!canSubmit}>
-                  <span
-                    style={{
-                      display: 'inline-block',
-                      padding: '4px 12px',
-                      fontSize: '15px',
-                      fontWeight: 700,
-                      letterSpacing: '0.04em',
-                      textTransform: 'uppercase',
-                    }}
-                  >
-                    {t('putInFront')}
-                  </span>
-                </Button>
+                <div className="gd-create-btn">
+                  <Button variant="primary" size="large" onClick={sendSpecial} disabled={!canSubmit}>
+                    {t('putInFront').toUpperCase()}
+                  </Button>
+                </div>
               </div>
           </BlockStack>
         </Section></div>
