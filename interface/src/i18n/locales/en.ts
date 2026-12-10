@@ -159,7 +159,7 @@ export default {
 
   // --- Real-Time Action page ---------------------------------------
   sendSpecial: 'Live Discount',
-  sendSpecialIntro: 'A real discount, live in seconds — while they’re still shopping.',
+  sendSpecialIntro: 'Create live discount',
   offerLabel: 'Headline (shown on the banner)',
   discountLabel: 'Discount',
   discountHelp: 'For as long as this runs. "None" still sends the banner as a plain announcement.',
@@ -185,7 +185,7 @@ export default {
   chooseProduct: 'Choose product',
   chooseCollection: 'Choose category',
   changeResource: 'Change',
-  step1Title: 'Name your sale',
+  step1Title: 'Sale name',
   step1Hint: 'This is the headline visitors see on the banner.',
   step2Title: 'Choose the discount',
   step2Hint: 'Pick a percentage, or none to show a banner only.',

@@ -84,7 +84,7 @@ export default {
   "doSale": "Jetzt bewerben",
   "doSeo": "Seite aktualisieren",
   "sendSpecial": "Aktion senden",
-  "sendSpecialIntro": "Bring ein Angebot jetzt vor deine Besucher und in die Suche.",
+  "sendSpecialIntro": "Live-Rabatt erstellen",
   "offerLabel": "Was ist das Angebot?",
   "offerPlaceholder": "48-Stunden-Sale — alle Snowboards",
   "discountLabel": "Rabatt (optional)",

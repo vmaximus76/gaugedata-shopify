@@ -84,7 +84,7 @@ export default {
   "doSale": "Metti in evidenza",
   "doSeo": "Aggiorna la pagina",
   "sendSpecial": "Invia un'azione",
-  "sendSpecialIntro": "Metti un'offerta davanti ai tuoi visitatori e sui motori di ricerca ora.",
+  "sendSpecialIntro": "Crea sconto live",
   "offerLabel": "Qual è l'offerta?",
   "offerPlaceholder": "Saldo lampo 48 h — tutti gli snowboard",
   "discountLabel": "Sconto (facoltativo)",

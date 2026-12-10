@@ -84,7 +84,7 @@ export default {
   "doSale": "Mettre en avant",
   "doSeo": "Rafraîchir la page",
   "sendSpecial": "Envoyer une action",
-  "sendSpecialIntro": "Mettez une offre devant vos visiteurs et sur les moteurs de recherche maintenant.",
+  "sendSpecialIntro": "Créer une remise en direct",
   "offerLabel": "Quelle est l'offre ?",
   "offerPlaceholder": "Vente flash 48 h — tous les snowboards",
   "discountLabel": "Remise (facultatif)",

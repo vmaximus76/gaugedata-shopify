@@ -84,7 +84,7 @@ export default {
   "doSale": "今すぐ露出",
   "doSeo": "ページを更新",
   "sendSpecial": "アクションを送信",
-  "sendSpecialIntro": "今すぐ来訪者と検索エンジンにオファーを表示します。",
+  "sendSpecialIntro": "ライブ割引を作成",
   "offerLabel": "オファーの内容は？",
   "offerPlaceholder": "48時間セール — 全スノーボード",
   "discountLabel": "割引（任意）",

@@ -91,8 +91,10 @@ function StepCard({
           width: '30px',
           height: '30px',
           borderRadius: '50%',
-          background: done || current ? C.green : '#c9ccd1',
-          color: '#fff',
+          background: done ? C.green : '#ffffff',
+          border: `2px solid ${C.green}`,
+          color: done ? '#fff' : C.green,
+          boxSizing: 'border-box',
           fontSize: '14px',
           fontWeight: 800,
           display: 'flex',
@@ -285,7 +287,20 @@ export function RealTimeActionPage() {
       const res = await post({ type: 'sale_end', target: 'storefront', value: 'stop' });
       const data = await res.json().catch(() => null);
       setEndMsg(res.ok && data?.note ? data.note : t('specialStopFailed'));
-      if (res.ok) refreshLiveDiscount();
+      if (res.ok) {
+        refreshLiveDiscount();
+        // Back to a blank form, ready for the next sale.
+        setHeadline('');
+        setDiscountPercent('');
+        setCustomPercent(false);
+        setDiscountChosen(false);
+        setDuration('');
+        setDiscountType('');
+        setDiscountCode('');
+        setScope('');
+        setResource(null);
+        setSpecialMsg('');
+      }
     } catch {
       setEndMsg(t('specialStopFailed'));
     }
@@ -307,9 +322,9 @@ export function RealTimeActionPage() {
         <div data-tour="rta-special">
         <Section id="rta-discount" color={SECTION_COLOR.money} title={t('sendSpecial')} bodyPadding="16px">
           <BlockStack gap="300">
-              <Text as="p" variant="bodyMd" tone="subdued">
+              <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#8c9196' }}>
                 {t('sendSpecialIntro')}
-              </Text>
+              </div>
 
               {liveDiscount.active && (
                 <div

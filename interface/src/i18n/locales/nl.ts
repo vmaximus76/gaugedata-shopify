@@ -84,7 +84,7 @@ export default {
   "doSale": "Nu tonen",
   "doSeo": "Pagina vernieuwen",
   "sendSpecial": "Een actie sturen",
-  "sendSpecialIntro": "Zet nu een aanbieding voor je bezoekers en op zoekmachines.",
+  "sendSpecialIntro": "Live korting maken",
   "offerLabel": "Wat is de aanbieding?",
   "offerPlaceholder": "48-uurs sale — alle snowboards",
   "discountLabel": "Korting (optioneel)",

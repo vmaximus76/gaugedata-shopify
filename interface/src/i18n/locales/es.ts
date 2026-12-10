@@ -84,7 +84,7 @@ export default {
   "doSale": "Destacar ahora",
   "doSeo": "Actualizar la página",
   "sendSpecial": "Enviar una acción",
-  "sendSpecialIntro": "Pon una oferta delante de tus visitantes y en los buscadores ahora.",
+  "sendSpecialIntro": "Crear descuento en vivo",
   "offerLabel": "¿Cuál es la oferta?",
   "offerPlaceholder": "Oferta flash 48 h — todas las tablas",
   "discountLabel": "Descuento (opcional)",

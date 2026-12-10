@@ -84,7 +84,7 @@ export default {
   "doSale": "Destacar agora",
   "doSeo": "Atualizar a página",
   "sendSpecial": "Enviar uma ação",
-  "sendSpecialIntro": "Coloque uma oferta à frente dos seus visitantes e nos motores de busca agora.",
+  "sendSpecialIntro": "Criar desconto ao vivo",
   "offerLabel": "Qual é a oferta?",
   "offerPlaceholder": "Promoção 48 h — todos os snowboards",
   "discountLabel": "Desconto (opcional)",
