@@ -175,7 +175,7 @@ export function ScoutPage() {
     })[k];
 
   // Only Scout's own audit rows, and only the ones with something to say.
-  const scoutDid = entries.filter((e) => e.action.startsWith('scout_') && e.reason).slice(0, 6);
+  const scoutDid = entries.filter((e) => e.action.startsWith('scout_') && e.reason).slice(0, 20);
 
   return (
     <Layout>
@@ -238,28 +238,24 @@ export function ScoutPage() {
                 />
               ))}
 
-              {scoutDid.length > 0 && (
-                <div style={{ marginTop: '6px' }}>
-                  <div
-                    style={{
-                      fontSize: '11px',
-                      fontWeight: 800,
-                      letterSpacing: '0.05em',
-                      textTransform: 'uppercase',
-                      color: '#8c9196',
-                      marginBottom: '8px',
-                    }}
-                  >
-                    {t('scoutDidTitle')}
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    {scoutDid.map((e) => (
-                      <ScoutDidRow key={e.id} text={auditDetail(e)} at={e.createdAt} />
-                    ))}
-                  </div>
-                </div>
-              )}
             </BlockStack>
+          </Section>
+        </div>
+      </Layout.Section>
+
+      <Layout.Section>
+        <div data-tour="scout-log">
+          <Section id="scout-log" muted title={t('recentActions')} defaultOpen={false} bodyPadding="16px">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {scoutDid.length === 0 && (
+                <Text as="p" variant="bodySm" tone="subdued">
+                  {t('nothingYet')}
+                </Text>
+              )}
+              {scoutDid.map((e) => (
+                <ScoutDidRow key={e.id} text={auditDetail(e)} at={e.createdAt} />
+              ))}
+            </div>
           </Section>
         </div>
       </Layout.Section>

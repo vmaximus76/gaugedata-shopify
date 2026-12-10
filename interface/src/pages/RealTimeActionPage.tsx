@@ -321,7 +321,7 @@ export function RealTimeActionPage() {
     <Layout>
       <Layout.Section>
         <div data-tour="rta-special">
-        <Section id="rta-discount" color={SECTION_COLOR.money} title={t('sendSpecial')} bodyPadding="16px">
+        <Section id="rta-discount" color={SECTION_COLOR.people} title={t('sendSpecial')} bodyPadding="16px">
           <BlockStack gap="300">
               <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#8c9196' }}>
                 {t('sendSpecialIntro')}

@@ -5,9 +5,8 @@
  * what the box is about before you read the title:
  *
  *   purple — people / live behaviour (Live Visitors gauge; Live Activity,
- *            Live Scout Review)
- *   green  — money (Checkout gauge; Recent Orders, Live Discount, Live Scout
- *            Actions, the plan)
+ *            Live Discount, Live Scout Review)
+ *   green  — money (Checkout gauge; Recent Orders, Live Scout Actions, the plan)
  *   blue   — the store itself: speed, SEO, weekly overview, upkeep (Store
  *            Speed gauge; This Week, Refresh Product Pages)
  *
