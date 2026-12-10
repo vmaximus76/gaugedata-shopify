@@ -18,3 +18,5 @@ __pycache__/
 *.db
 gaugedata_latest_shopify/
 *.zip
+!daemon/src/assets/*.zip
+!src/assets/*.zip
