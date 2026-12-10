@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, type ReactNode } from 'react';
 import { Layout, BlockStack, Text, Button, TextField, Select, Tooltip, Icon } from '@shopify/polaris';
 import { InfoIcon } from '@shopify/polaris-icons';
 import { authenticatedFetch } from '../lib/authenticatedFetch';
@@ -55,6 +55,114 @@ function FieldLabel({ text, info }: { text: string; info?: string }) {
   );
 }
 
+function StepCard({
+  n,
+  title,
+  hint,
+  done,
+  current,
+  children,
+}: {
+  n: number;
+  title: string;
+  hint?: string;
+  done: boolean;
+  current: boolean;
+  children: ReactNode;
+}) {
+  const accent = done || current ? C.green : '#c9ccd1';
+  return (
+    <div
+      style={{
+        display: 'flex',
+        gap: '14px',
+        padding: '16px',
+        borderRadius: '12px',
+        borderLeft: `4px solid ${accent}`,
+        background: current ? '#ffffff' : '#f6f6f8',
+        boxShadow: current ? '0 0 0 1px rgba(31,157,85,0.35), 0 4px 14px rgba(31,157,85,0.12)' : 'none',
+        transition: 'background 0.15s ease, box-shadow 0.15s ease',
+      }}
+    >
+      <div
+        aria-hidden="true"
+        style={{
+          flex: '0 0 auto',
+          width: '30px',
+          height: '30px',
+          borderRadius: '50%',
+          background: done || current ? C.green : '#c9ccd1',
+          color: '#fff',
+          fontSize: '14px',
+          fontWeight: 800,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        {done ? '\u2713' : n}
+      </div>
+      <div style={{ minWidth: 0, flex: 1 }}>
+        <div style={{ fontSize: '15px', fontWeight: 700, color: '#202223' }}>{title}</div>
+        {hint && (
+          <div style={{ fontSize: '13px', fontWeight: 500, color: '#5c5f62', margin: '3px 0 12px', lineHeight: 1.45 }}>
+            {hint}
+          </div>
+        )}
+        <div style={{ marginTop: hint ? 0 : '10px' }}>{children}</div>
+      </div>
+    </div>
+  );
+}
+
+/** A small mock of the storefront banner, so the merchant sees the result as they fill in the steps. */
+function BannerPreview({ headline, percent, code, hours }: { headline: string; percent: string; code: string | null; hours: string }) {
+  const left = hours ? `${Number(hours) - 1}h 59m` : '';
+  return (
+    <div>
+      <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#8c9196', marginBottom: '8px' }}>
+        {t('previewLabel')}
+      </div>
+      <div
+        style={{
+          background: C.green,
+          color: '#fff',
+          borderRadius: '10px',
+          padding: '12px 16px',
+          textAlign: 'center',
+          font: '600 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
+        }}
+      >
+        {headline.trim() || t('previewHeadline')}
+        {percent ? ' \u2014 ' : ''}
+        {percent && code !== null && (
+          <>
+            {'Use code '}
+            <span
+              style={{
+                display: 'inline-block',
+                background: '#fff',
+                color: '#111',
+                border: '2px dashed rgba(0,0,0,.45)',
+                borderRadius: '6px',
+                padding: '1px 8px',
+                margin: '0 2px',
+                font: '800 14px ui-monospace,Menlo,Consolas,monospace',
+                letterSpacing: '.06em',
+              }}
+            >
+              {code || t('previewCode')}
+            </span>
+            {` for ${percent}% off`}
+          </>
+        )}
+        {percent && code === null && `${percent}% off, applied automatically`}
+        {left && <span style={{ marginLeft: '8px', opacity: 0.85, fontWeight: 700 }}>{`\u00b7 ends in ${left}`}</span>}
+      </div>
+    </div>
+  );
+}
+
 type PickedResource = { id: string; handle: string; title: string };
 
 /** Opens Shopify's own product or collection picker via App Bridge. Returns
@@ -85,6 +193,7 @@ export function RealTimeActionPage() {
   const [headline, setHeadline] = useState('');
   const [discountPercent, setDiscountPercent] = useState('');
   const [customPercent, setCustomPercent] = useState(false);
+  const [discountChosen, setDiscountChosen] = useState(false);
   const [duration, setDuration] = useState('');
   const [discountType, setDiscountType] = useState<'' | 'automatic' | 'code'>('');
   const [discountCode, setDiscountCode] = useState('');
@@ -115,7 +224,18 @@ export function RealTimeActionPage() {
 
   const needsDiscountType = Boolean(discountPercent) && !discountType;
   const needsResource = (scope === 'product' || scope === 'collection') && !resource;
-  const canSubmit = Boolean(headline.trim()) && Boolean(duration) && Boolean(scope) && !needsDiscountType && !needsResource;
+  const canSubmit =
+    Boolean(headline.trim()) && discountChosen && Boolean(duration) && Boolean(scope) && !needsDiscountType && !needsResource;
+
+  // Each step is done once its choices are made; the first unfinished one is
+  // highlighted so the order is obvious.
+  const stepDone = [
+    Boolean(headline.trim()),
+    discountChosen && !needsDiscountType,
+    Boolean(scope) && !needsResource,
+    Boolean(duration),
+  ];
+  const currentStep = stepDone.indexOf(false); // -1 when everything is filled in
 
   const chooseResource = useCallback(async () => {
     if (scope !== 'product' && scope !== 'collection') return;
@@ -231,121 +351,133 @@ export function RealTimeActionPage() {
                 </Text>
               )}
 
-              <div style={gridRow}>
+              <StepCard n={1} title={t('step1Title')} hint={t('step1Hint')} done={stepDone[0]} current={currentStep === 0}>
                 <TextField
                   label={t('offerLabel')}
+                  labelHidden
                   value={headline}
                   onChange={setHeadline}
                   autoComplete="off"
                 />
+              </StepCard>
+
+              <StepCard n={2} title={t('step2Title')} hint={t('step2Hint')} done={stepDone[1]} current={currentStep === 1}>
+                <BlockStack gap="300">
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+                    <Button
+                      variant={discountChosen && !discountPercent && !customPercent ? 'primary' : 'secondary'}
+                      onClick={() => {
+                        setDiscountPercent('');
+                        setCustomPercent(false);
+                        setDiscountChosen(true);
+                      }}
+                    >
+                      {t('discountNone')}
+                    </Button>
+                    {PERCENT_PRESETS.map((p) => (
+                      <Button
+                        key={p}
+                        variant={!customPercent && discountPercent === String(p) ? 'primary' : 'secondary'}
+                        onClick={() => {
+                          setDiscountPercent(String(p));
+                          setCustomPercent(false);
+                          setDiscountChosen(true);
+                        }}
+                      >
+                        {`${p}%`}
+                      </Button>
+                    ))}
+                    <Button
+                      variant={customPercent ? 'primary' : 'secondary'}
+                      onClick={() => {
+                        setCustomPercent(true);
+                        setDiscountPercent('');
+                        setDiscountChosen(true);
+                      }}
+                    >
+                      {t('discountCustom')}
+                    </Button>
+                    {customPercent && (
+                      <div style={{ width: '90px' }}>
+                        <TextField
+                          label={t('discountCustom')}
+                          labelHidden
+                          autoFocus
+                          value={discountPercent}
+                          onChange={(v) => setDiscountPercent(v.replace(/[^0-9]/g, '').slice(0, 2))}
+                          suffix="%"
+                          autoComplete="off"
+                        />
+                      </div>
+                    )}
+                  </div>
+                  {Boolean(discountPercent) && (
+                    <div style={gridRow}>
+                      <Select
+                        label={<FieldLabel text={t('discountTypeLabel')} info={t('discountTypeHelp')} />}
+                        options={discountTypeOptions}
+                        value={discountType}
+                        onChange={(v) => setDiscountType(v as '' | 'automatic' | 'code')}
+                      />
+                      {discountType === 'code' && (
+                        <TextField
+                          label={<FieldLabel text={t('discountCodeLabel')} info={t('discountCodeHelp')} />}
+                          placeholder={t('discountCodePlaceholder')}
+                          value={discountCode}
+                          onChange={(v) => setDiscountCode(v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20))}
+                          autoComplete="off"
+                        />
+                      )}
+                    </div>
+                  )}
+                </BlockStack>
+              </StepCard>
+
+              <StepCard n={3} title={t('step3Title')} hint={t('step3Hint')} done={stepDone[2]} current={currentStep === 2}>
+                <Select
+                  label={t('scopeLabel')}
+                  labelHidden
+                  options={scopeOptions}
+                  value={scope}
+                  onChange={(v) => {
+                    setScope(v as '' | 'all' | 'product' | 'collection');
+                    setResource(null);
+                  }}
+                />
+                {(scope === 'product' || scope === 'collection') && (
+                  <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginTop: '10px' }}>
+                    <Button onClick={chooseResource} loading={pickerBusy}>
+                      {resource
+                        ? t('changeResource')
+                        : scope === 'product'
+                          ? t('chooseProduct')
+                          : t('chooseCollection')}
+                    </Button>
+                    {resource && (
+                      <Text as="span" variant="bodySm" fontWeight="semibold">
+                        {resource.title}
+                      </Text>
+                    )}
+                  </div>
+                )}
+              </StepCard>
+
+              <StepCard n={4} title={t('step4Title')} hint={t('step4Hint')} done={stepDone[3]} current={currentStep === 3}>
                 <Select
                   label={t('durationLabel')}
+                  labelHidden
                   options={durationOptions}
                   value={duration}
                   onChange={setDuration}
                 />
-              </div>
+              </StepCard>
 
-              <div>
-                <Text as="span" variant="bodyMd" fontWeight="medium">
-                  <FieldLabel text={t('discountLabel')} info={t('discountHelp')} />
-                </Text>
-                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center', marginTop: '6px' }}>
-                  <Button
-                    size="slim"
-                    variant={!discountPercent && !customPercent ? 'primary' : 'secondary'}
-                    onClick={() => {
-                      setDiscountPercent('');
-                      setCustomPercent(false);
-                    }}
-                  >
-                    {t('discountNone')}
-                  </Button>
-                  {PERCENT_PRESETS.map((p) => (
-                    <Button
-                      key={p}
-                      size="slim"
-                      variant={!customPercent && discountPercent === String(p) ? 'primary' : 'secondary'}
-                      onClick={() => {
-                        setDiscountPercent(String(p));
-                        setCustomPercent(false);
-                      }}
-                    >
-                      {`${p}%`}
-                    </Button>
-                  ))}
-                  <Button
-                    size="slim"
-                    variant={customPercent ? 'primary' : 'secondary'}
-                    onClick={() => {
-                      setCustomPercent(true);
-                      setDiscountPercent('');
-                    }}
-                  >
-                    {t('discountCustom')}
-                  </Button>
-                  {customPercent && (
-                    <div style={{ width: '90px' }}>
-                      <TextField
-                        label={t('discountCustom')}
-                        labelHidden
-                        autoFocus
-                        value={discountPercent}
-                        onChange={(v) => setDiscountPercent(v.replace(/[^0-9]/g, '').slice(0, 2))}
-                        suffix="%"
-                        autoComplete="off"
-                      />
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div style={gridRow}>
-                <Select
-                  label={<FieldLabel text={t('discountTypeLabel')} info={t('discountTypeHelp')} />}
-                  options={discountTypeOptions}
-                  value={discountType}
-                  onChange={(v) => setDiscountType(v as '' | 'automatic' | 'code')}
-                  disabled={!discountPercent}
-                />
-                <div>
-                  <Select
-                    label={<FieldLabel text={t('scopeLabel')} info={t('scopeHelp')} />}
-                    options={scopeOptions}
-                    value={scope}
-                    onChange={(v) => {
-                      setScope(v as '' | 'all' | 'product' | 'collection');
-                      setResource(null);
-                    }}
-                  />
-                  {(scope === 'product' || scope === 'collection') && (
-                    <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginTop: '8px' }}>
-                      <Button onClick={chooseResource} loading={pickerBusy}>
-                        {resource
-                          ? t('changeResource')
-                          : scope === 'product'
-                            ? t('chooseProduct')
-                            : t('chooseCollection')}
-                      </Button>
-                      {resource && (
-                        <Text as="span" variant="bodySm" fontWeight="semibold">
-                          {resource.title}
-                        </Text>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {discountType === 'code' && (
-                <TextField
-                  label={<FieldLabel text={t('discountCodeLabel')} info={t('discountCodeHelp')} />}
-                  placeholder={t('discountCodePlaceholder')}
-                  value={discountCode}
-                  onChange={(v) => setDiscountCode(v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20))}
-                  autoComplete="off"
-                />
-              )}
+              <BannerPreview
+                headline={headline}
+                percent={discountPercent}
+                code={discountType === 'code' ? discountCode : null}
+                hours={duration}
+              />
 
               <div style={{ display: 'flex', gap: '14px', alignItems: 'stretch', flexWrap: 'wrap' }}>
                 <Button variant="primary" onClick={sendSpecial} disabled={!canSubmit}>
@@ -363,7 +495,7 @@ export function RealTimeActionPage() {
                   }}
                 >
                   <Text as="p" variant="bodyMd" tone={specialMsg ? undefined : 'subdued'}>
-                    {specialMsg || t('discountResultEmpty')}
+                    {specialMsg || (canSubmit ? t('discountReady') : t('discountResultEmpty'))}
                   </Text>
                 </div>
               </div>
