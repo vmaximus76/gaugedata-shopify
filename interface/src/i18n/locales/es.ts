@@ -95,6 +95,7 @@ export default {
   "couldNotSend": "No se pudo enviar — inténtalo de nuevo",
   "refreshPages": "Actualizar páginas de producto",
   "refreshIntro": "Envía tus precios, stock y descripciones actuales a Google y otros buscadores para que muestren información correcta.",
+  "refreshStorePages": "Actualizar páginas de la tienda",
   "refreshNow": "Actualizar ahora",
   "refreshing": "Actualizando …",
   "refreshDone": "Listo. Los buscadores recogerán los cambios.",

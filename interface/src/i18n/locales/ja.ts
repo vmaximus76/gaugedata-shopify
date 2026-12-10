@@ -95,6 +95,7 @@ export default {
   "couldNotSend": "送信できませんでした — 再試行",
   "refreshPages": "商品ページを更新",
   "refreshIntro": "最新の価格・在庫・説明を Google などの検索サイトに送信し、正しい情報を表示させます。",
+  "refreshStorePages": "ストアページを更新",
   "refreshNow": "今すぐ更新",
   "refreshing": "更新中 …",
   "refreshDone": "完了。検索サイトが変更を取り込みます。",

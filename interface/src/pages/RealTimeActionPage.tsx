@@ -1,7 +1,7 @@
 import { useState, useCallback, type ReactNode } from 'react';
 import { Layout, BlockStack, Text, Button, TextField, Select, Tooltip, Icon } from '@shopify/polaris';
 import { InfoIcon } from '@shopify/polaris-icons';
-import { authenticatedFetch } from '../lib/authenticatedFetch';
+import { postAction as post } from '../lib/actions';
 import { useAudit, useLiveDiscount } from '../hooks/useControl';
 import { Section } from '../components/Section';
 import { ActionLog } from '../components/ActionLog';
@@ -9,7 +9,6 @@ import { when } from '../lib/time';
 import { C, SECTION_COLOR } from '../theme';
 import { t } from '../i18n';
 
-const DAEMON_URL = import.meta.env.VITE_DAEMON_URL || 'http://localhost:8080';
 
 const PERCENT_PRESETS = [10, 15, 20, 25, 30, 50];
 const gridRow = {
@@ -18,14 +17,6 @@ const gridRow = {
   gap: '16px',
   alignItems: 'start',
 } as const;
-
-function post(body: unknown) {
-  return authenticatedFetch(`${DAEMON_URL}/app/actions`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-}
 
 /** A field label with the explanation tucked behind a hover-info icon
  * instead of a permanent line of text under the field -- the UI stays
@@ -194,7 +185,6 @@ export function RealTimeActionPage() {
   const [resource, setResource] = useState<PickedResource | null>(null);
   const [pickerBusy, setPickerBusy] = useState(false);
   const [specialMsg, setSpecialMsg] = useState('');
-  const [refreshMsg, setRefreshMsg] = useState('');
 
   const durationOptions = [
     { label: t('selectOne'), value: '' },
@@ -296,16 +286,6 @@ export function RealTimeActionPage() {
       setEndMsg(t('specialStopFailed'));
     }
   }, [refreshLiveDiscount]);
-
-  const refreshPages = useCallback(async () => {
-    setRefreshMsg(t('refreshing'));
-    try {
-      const res = await post({ type: 'seo_update', target: 'all', value: 'refresh' });
-      setRefreshMsg(res.ok ? t('refreshDone') : t('couldNotRun'));
-    } catch {
-      setRefreshMsg(t('couldNotRun'));
-    }
-  }, []);
 
   return (
     <Layout>
@@ -507,28 +487,6 @@ export function RealTimeActionPage() {
               </div>
           </BlockStack>
         </Section></div>
-      </Layout.Section>
-
-      <Layout.Section>
-        <div data-tour="rta-refresh">
-        <Section id="rta-refresh-v2" color={SECTION_COLOR.store} title={t('refreshPages')} defaultOpen={false} bodyPadding="16px">
-          <BlockStack gap="300">
-            <Text as="p" variant="bodyMd">
-              {t('refreshIntro')}
-            </Text>
-            <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-              <Button variant="primary" onClick={refreshPages}>
-                {t('refreshNow')}
-              </Button>
-              {refreshMsg && (
-                <Text as="span" variant="bodySm" tone="subdued">
-                  {refreshMsg}
-                </Text>
-              )}
-            </div>
-          </BlockStack>
-        </Section>
-        </div>
       </Layout.Section>
 
       <Layout.Section>

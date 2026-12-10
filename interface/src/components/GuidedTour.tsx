@@ -24,10 +24,10 @@ const TOURS: Record<TourPage, () => DriveStep[]> = {
   scout: () => [
     s('[data-tour="scout-review"]', 'tourScoutReviewTitle', 'tourScoutReviewBody'),
     s('[data-tour="scout-actions"]', 'tourScoutActionsTitle', 'tourScoutActionsBody', 'top'),
+    s('[data-tour="scout-refresh"]', 'tourRtaRefreshTitle', 'tourRtaRefreshBody', 'top'),
   ],
   action: () => [
     s('[data-tour="rta-special"]', 'tourRtaSpecialTitle', 'tourRtaSpecialBody'),
-    s('[data-tour="rta-refresh"]', 'tourRtaRefreshTitle', 'tourRtaRefreshBody', 'top'),
     s('[data-tour="rta-log"]', 'tourRtaLogTitle', 'tourRtaLogBody', 'top'),
   ],
 };

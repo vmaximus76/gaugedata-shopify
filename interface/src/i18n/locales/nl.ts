@@ -95,6 +95,7 @@ export default {
   "couldNotSend": "Verzenden mislukt — probeer opnieuw",
   "refreshPages": "Productpagina's vernieuwen",
   "refreshIntro": "Stuur je actuele prijzen, voorraad en beschrijvingen naar Google en andere zoekmachines zodat ze juiste info tonen.",
+  "refreshStorePages": "Winkelpagina’s vernieuwen",
   "refreshNow": "Nu vernieuwen",
   "refreshing": "Vernieuwen …",
   "refreshDone": "Klaar. Zoekmachines nemen de wijzigingen over.",

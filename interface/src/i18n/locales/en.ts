@@ -211,6 +211,7 @@ export default {
   specialStopFailed: 'Could not stop it — try again',
   refreshPages: 'Refresh product pages',
   refreshIntro: 'Mark every product page as freshly updated so search sites re-check them and show your current prices, stock, and descriptions.',
+  refreshStorePages: 'Refresh store pages',
   refreshNow: 'Refresh now',
   refreshing: 'Refreshing…',
   refreshDone: 'Refresh started — search sites pick up the changes over the next day.',

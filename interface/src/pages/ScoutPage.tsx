@@ -1,3 +1,4 @@
+import { useState, useCallback } from 'react';
 import { Layout, Card, BlockStack, Text, Button } from '@shopify/polaris';
 import { useNavigate } from 'react-router-dom';
 import { useWeeklySummary } from '../hooks/useWeeklySummary';
@@ -12,6 +13,7 @@ import {
 import { Section } from '../components/Section';
 import { ToggleRow } from '../components/ToggleRow';
 import { ActionLog } from '../components/ActionLog';
+import { postAction } from '../lib/actions';
 import { C, SECTION_COLOR } from '../theme';
 import { t } from '../i18n';
 
@@ -119,6 +121,17 @@ export function ScoutPage() {
   const { alerts, loaded: alertsLoaded, busy, decide } = useAlerts('pending');
   const { settings, loaded: settingsLoaded, saving, toggle } = useSettings();
   const { entries } = useAudit(20);
+  const [refreshMsg, setRefreshMsg] = useState('');
+
+  const refreshPages = useCallback(async () => {
+    setRefreshMsg(t('refreshing'));
+    try {
+      const res = await postAction({ type: 'seo_update', target: 'all', value: 'refresh' });
+      setRefreshMsg(res.ok ? t('refreshDone') : t('couldNotRun'));
+    } catch {
+      setRefreshMsg(t('couldNotRun'));
+    }
+  }, []);
 
   const isOn = (k: SettingKey): boolean =>
     ({
@@ -190,6 +203,35 @@ export function ScoutPage() {
                 />
               ))}
 
+              <div data-tour="scout-refresh" style={{ marginTop: '6px' }}>
+                <div
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    letterSpacing: '0.05em',
+                    textTransform: 'uppercase',
+                    color: '#8c9196',
+                    marginBottom: '8px',
+                  }}
+                >
+                  {t('refreshStorePages')}
+                </div>
+                <BlockStack gap="300">
+                  <Text as="p" variant="bodyMd">
+                    {t('refreshIntro')}
+                  </Text>
+                  <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                    <Button variant="primary" onClick={refreshPages}>
+                      {t('refreshNow')}
+                    </Button>
+                    {refreshMsg && (
+                      <Text as="span" variant="bodySm" tone="subdued">
+                        {refreshMsg}
+                      </Text>
+                    )}
+                  </div>
+                </BlockStack>
+              </div>
             </BlockStack>
           </Section>
         </div>
