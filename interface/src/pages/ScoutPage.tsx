@@ -11,10 +11,9 @@ import {
 } from '../hooks/useControl';
 import { Section } from '../components/Section';
 import { ToggleRow } from '../components/ToggleRow';
+import { ActionLog } from '../components/ActionLog';
 import { C, SECTION_COLOR } from '../theme';
 import { t } from '../i18n';
-import { ago } from '../lib/time';
-import { auditDetail } from '../lib/audit';
 
 // Two levels only: this needs you now (pink), or it can wait (muted).
 const SEVERITY_DOT: Record<string, string> = {
@@ -109,50 +108,6 @@ const ACTIONS: Array<{ key: SettingKey; title: string; blurb: string }> = [
   { key: 'scout_check_links', title: 'actLinksTitle', blurb: 'actLinksBlurb' },
 ];
 
-/** A one-line record of something Scout did, from the audit log. */
-function ScoutDidRow({ text, at }: { text: string; at: number }) {
-  return (
-    <div
-      style={{
-        display: 'flex',
-        gap: '9px',
-        alignItems: 'center',
-        background: '#f7f7f9',
-        borderRadius: '7px',
-        padding: '4px 12px',
-      }}
-    >
-      <span
-        style={{
-          fontSize: '10px',
-          fontWeight: 800,
-          letterSpacing: '0.05em',
-          textTransform: 'uppercase',
-          color: '#8c9196',
-          minWidth: '46px',
-          flex: '0 0 auto',
-        }}
-      >
-        {t('actorScout')}
-      </span>
-      <span
-        style={{
-          fontSize: '12px',
-          fontWeight: 600,
-          color: '#43474d',
-          flex: '1 1 auto',
-          minWidth: 0,
-        }}
-      >
-        {text}
-      </span>
-      <span style={{ fontSize: '11px', color: '#9ca0a5', fontWeight: 600, flex: '0 0 auto' }}>
-        {ago(at)}
-      </span>
-    </div>
-  );
-}
-
 /**
  * Scout: what needs a look (Live Scout Review) and the upkeep it handles on
  * its own (Live Scout Actions).
@@ -163,7 +118,7 @@ export function ScoutPage() {
   const { summary, loaded } = useWeeklySummary();
   const { alerts, loaded: alertsLoaded, busy, decide } = useAlerts('pending');
   const { settings, loaded: settingsLoaded, saving, toggle } = useSettings();
-  const { entries } = useAudit(40);
+  const { entries } = useAudit(20);
 
   const isOn = (k: SettingKey): boolean =>
     ({
@@ -173,9 +128,6 @@ export function ScoutPage() {
       scout_check_links: settings.scoutCheckLinks,
       search_console_onboarded: settings.searchConsoleOnboarded,
     })[k];
-
-  // Only Scout's own audit rows, and only the ones with something to say.
-  const scoutDid = entries.filter((e) => e.action.startsWith('scout_') && e.reason).slice(0, 20);
 
   return (
     <Layout>
@@ -246,16 +198,7 @@ export function ScoutPage() {
       <Layout.Section>
         <div data-tour="scout-log">
           <Section id="scout-log" muted title={t('recentActions')} defaultOpen={false} bodyPadding="16px">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              {scoutDid.length === 0 && (
-                <Text as="p" variant="bodySm" tone="subdued">
-                  {t('nothingYet')}
-                </Text>
-              )}
-              {scoutDid.map((e) => (
-                <ScoutDidRow key={e.id} text={auditDetail(e)} at={e.createdAt} />
-              ))}
-            </div>
+            <ActionLog entries={entries} />
           </Section>
         </div>
       </Layout.Section>

@@ -5,6 +5,8 @@ import { authenticatedFetch } from '../lib/authenticatedFetch';
 import { auditLine } from '../lib/audit';
 import { useAudit, useLiveDiscount } from '../hooks/useControl';
 import { Section } from '../components/Section';
+import { ActionLog } from '../components/ActionLog';
+import { when } from '../lib/time';
 import { C, SECTION_COLOR } from '../theme';
 import { t } from '../i18n';
 
@@ -25,17 +27,6 @@ function post(body: unknown) {
     body: JSON.stringify(body),
   });
 }
-
-const when = (ms: number) =>
-  ms
-    ? new Date(ms).toLocaleString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
-      })
-    : '';
 
 /** A field label with the explanation tucked behind a hover-info icon
  * instead of a permanent line of text under the field -- the UI stays
@@ -544,57 +535,7 @@ export function RealTimeActionPage() {
       <Layout.Section>
         <div data-tour="rta-log">
         <Section id="rta-log-v2" muted title={t('recentActions')} defaultOpen={false} bodyPadding="16px">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            {entries.length === 0 && (
-              <Text as="p" variant="bodySm" tone="subdued">
-                {t('nothingYet')}
-              </Text>
-            )}
-            {entries.map((e) => (
-              <div
-                key={e.id}
-                style={{
-                  display: 'flex',
-                  gap: '9px',
-                  alignItems: 'center',
-                  background: '#f7f7f9',
-                  borderRadius: '7px',
-                  padding: '4px 12px',
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: '10px',
-                    fontWeight: 800,
-                    letterSpacing: '0.05em',
-                    textTransform: 'uppercase',
-                    color: '#8c9196',
-                    minWidth: '52px',
-                    flex: '0 0 auto',
-                  }}
-                >
-                  {e.actor === 'merchant' ? t('actorYou') : t('actorScout')}
-                </span>
-                <span
-                  style={{
-                    fontSize: '12px',
-                    fontWeight: 600,
-                    color: '#43474d',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap',
-                    flex: '1 1 auto',
-                    minWidth: 0,
-                  }}
-                >
-                  {auditLine(e)}
-                </span>
-                <span style={{ marginLeft: 'auto', fontSize: '11.5px', color: '#9ca0a5', fontWeight: 600, flex: '0 0 auto' }}>
-                  {when(e.createdAt)}
-                </span>
-              </div>
-            ))}
-          </div>
+          <ActionLog entries={entries} />
         </Section>
         </div>
       </Layout.Section>

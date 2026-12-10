@@ -14,7 +14,7 @@ import type { ReactNode } from 'react';
  * part of the card.
  */
 // The crosshair mark from the GaugeData logo (matches gd_logo_fin.svg).
-export const CrosshairMark = ({ size = 18, color = '#FFFFFF' }: { size?: number; color?: string }) => (
+export const CrosshairMark = ({ size = 22.5, color = '#FFFFFF' }: { size?: number; color?: string }) => (
   <svg
     width={size}
     height={size}

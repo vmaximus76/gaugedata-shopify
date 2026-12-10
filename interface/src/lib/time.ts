@@ -8,3 +8,14 @@ export const ago = (ms: number): string => {
   if (m < 60) return t('timeMinAgo', { n: m });
   return t('timeHourAgo', { n: Math.round(m / 60) });
 };
+
+export const when = (ms: number) =>
+  ms
+    ? new Date(ms).toLocaleString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      })
+    : '';
