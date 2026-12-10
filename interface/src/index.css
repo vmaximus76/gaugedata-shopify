@@ -161,3 +161,7 @@ ui-nav-menu { display: none; }
   font-weight: 700;
   letter-spacing: 0.04em;
 }
+.gd-create-btn {
+  display: flex;
+  align-items: center;
+}
