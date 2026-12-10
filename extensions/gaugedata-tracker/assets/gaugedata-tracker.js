@@ -319,6 +319,19 @@
 
       updateMeta();
       timers.push(setInterval(updateMeta, 1000));
+
+      // Take the banner down soon after the merchant stops the special,
+      // without waiting for the next page load.
+      timers.push(setInterval(function () {
+        fetch(ENDPOINT + '/storefront/config?shop=' + encodeURIComponent(SHOP), {
+          headers: { 'ngrok-skip-browser-warning': 'true' },
+        })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (c) {
+            if (c && (!c.offer || !c.offer.headline || c.offer.expiresAt !== offer.expiresAt)) teardown();
+          })
+          .catch(function () {});
+      }, 10000));
     } catch (e) {
       /* never break the storefront over a banner */
     }
