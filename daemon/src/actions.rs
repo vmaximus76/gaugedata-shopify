@@ -246,12 +246,19 @@ pub fn execute_action(
             let starts_at = iso_from_secs((now / 1000) as u64);
             let ends_at = iso_from_secs((expires_at / 1000) as u64);
             Some(if use_code {
-                let code = resolve_discount_code(json_field(body, "discountCode"), &headline);
-                create_code_discount(
-                    &shopify, &shop.shop_domain, &access_token,
-                    &headline, &code, percent, &starts_at, &ends_at, &items_json,
-                )
-                .map(|gid| (gid, "code", Some(code)))
+                let base = resolve_discount_code(json_field(body, "discountCode"), &headline);
+                let mut result = Err(String::new());
+                for n in 1..=6u32 {
+                    let code = code_attempt(&base, n);
+                    result = create_code_discount(
+                        &shopify, &shop.shop_domain, &access_token,
+                        &headline, &code, percent, &starts_at, &ends_at, &items_json,
+                    )
+                    .map(|gid| (gid, "code", Some(code)));
+                    let taken = matches!(&result, Err(e) if e.to_lowercase().contains("taken") || e.to_lowercase().contains("already"));
+                    if !taken { break; }
+                }
+                result
             } else {
                 create_automatic_discount(
                     &shopify, &shop.shop_domain, &access_token,
@@ -410,7 +417,13 @@ fn resolve_discount_code(given: Option<&str>, headline: &str) -> String {
     }
     let base: String = clean(headline).chars().take(10).collect();
     let base = if base.is_empty() { "SPECIAL".to_string() } else { base };
-    format!("{base}{:04}", rand::random::<u32>() % 10_000)
+    base
+}
+
+/// The nth try at a code: the plain name first, then NAME2, NAME3... when
+/// Shopify says the code is already taken.
+fn code_attempt(base: &str, n: u32) -> String {
+    if n <= 1 { base.to_string() } else { format!("{base}{n}") }
 }
 
 /// Creates a real, automatic, no-code percentage discount -- what makes

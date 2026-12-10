@@ -193,6 +193,18 @@
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
 
+  function fallbackCopy(t) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = t;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    } catch (e) {}
+  }
+
   function showOfferBanner(offer) {
     try {
       if (offer.expiresAt && Date.now() > offer.expiresAt) return;
@@ -211,8 +223,45 @@
 
       var main = document.createElement('span');
       var text = String(offer.headline).slice(0, 140);
-      if (offer.discount) text += ' — ' + String(offer.discount).slice(0, 90);
-      main.textContent = text;
+      var disc = offer.discount ? String(offer.discount).slice(0, 90) : '';
+      // "Use code X for 15% off": show the code as a boxed, click-to-copy chip.
+      var cm = /^Use code ([A-Za-z0-9]+)( .*)?$/.exec(disc);
+      if (cm) {
+        main.appendChild(document.createTextNode(text + ' \u2014 Use code '));
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.setAttribute('aria-label', 'Copy code ' + cm[1]);
+        chip.setAttribute(
+          'style',
+          'display:inline-flex;align-items:center;gap:6px;margin:0 2px;padding:2px 10px;cursor:pointer;' +
+            'background:#fff;color:#111;border:2px dashed rgba(0,0,0,.45);border-radius:6px;' +
+            'font:800 16px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em'
+        );
+        var codeEl = document.createElement('span');
+        codeEl.textContent = cm[1];
+        var hint = document.createElement('span');
+        hint.textContent = 'COPY';
+        hint.setAttribute('style', 'font:700 10px/1 -apple-system,sans-serif;letter-spacing:.08em;opacity:.65');
+        chip.appendChild(codeEl);
+        chip.appendChild(hint);
+        chip.onclick = function () {
+          var done = function () {
+            hint.textContent = 'COPIED \u2713';
+            setTimeout(function () { hint.textContent = 'COPY'; }, 1800);
+          };
+          try {
+            navigator.clipboard.writeText(cm[1]).then(done, function () { fallbackCopy(cm[1]); done(); });
+          } catch (e) {
+            fallbackCopy(cm[1]);
+            done();
+          }
+        };
+        main.appendChild(chip);
+        main.appendChild(document.createTextNode(cm[2] || ''));
+      } else {
+        if (disc) text += ' \u2014 ' + disc;
+        main.textContent = text;
+      }
       bar.appendChild(main);
 
       // A ticking countdown, pure client-side from the expiry the merchant
