@@ -89,7 +89,7 @@ export default {
   "offerPlaceholder": "Saldo lampo 48 h — tutti gli snowboard",
   "discountLabel": "Sconto (facoltativo)",
   "discountPlaceholder": "15% di sconto",
-  "putInFront": "Mettila davanti ai visitatori",
+  "putInFront": "Crea sconto",
   "sending": "Invio …",
   "specialSent": "Inviato. I tuoi visitatori lo vedranno.",
   "couldNotSend": "Invio non riuscito — riprova",

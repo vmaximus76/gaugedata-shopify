@@ -89,7 +89,7 @@ export default {
   "offerPlaceholder": "48時間セール — 全スノーボード",
   "discountLabel": "割引（任意）",
   "discountPlaceholder": "15% オフ",
-  "putInFront": "来訪者に表示する",
+  "putInFront": "割引を作成",
   "sending": "送信中 …",
   "specialSent": "送信しました。来訪者に表示されます。",
   "couldNotSend": "送信できませんでした — 再試行",

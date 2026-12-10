@@ -89,7 +89,7 @@ export default {
   "offerPlaceholder": "Oferta flash 48 h — todas las tablas",
   "discountLabel": "Descuento (opcional)",
   "discountPlaceholder": "15 % de descuento",
-  "putInFront": "Ponerlo delante de los visitantes",
+  "putInFront": "Crear descuento",
   "sending": "Enviando …",
   "specialSent": "Enviado. Tus visitantes lo verán.",
   "couldNotSend": "No se pudo enviar — inténtalo de nuevo",

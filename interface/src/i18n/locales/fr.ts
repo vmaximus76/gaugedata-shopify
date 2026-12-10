@@ -89,7 +89,7 @@ export default {
   "offerPlaceholder": "Vente flash 48 h — tous les snowboards",
   "discountLabel": "Remise (facultatif)",
   "discountPlaceholder": "15 % de remise",
-  "putInFront": "Mettre devant les visiteurs",
+  "putInFront": "Créer la remise",
   "sending": "Envoi …",
   "specialSent": "Envoyé. Vos visiteurs le verront.",
   "couldNotSend": "Échec de l'envoi — réessayez",

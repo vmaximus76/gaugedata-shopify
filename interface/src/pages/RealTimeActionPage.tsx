@@ -466,9 +466,6 @@ export function RealTimeActionPage() {
               />
 
               <div style={{ display: 'flex', gap: '14px', alignItems: 'stretch', flexWrap: 'wrap' }}>
-                <Button variant="primary" onClick={sendSpecial} disabled={!canSubmit}>
-                  {t('putInFront')}
-                </Button>
                 <div
                   style={{
                     flex: '1 1 260px',
@@ -484,6 +481,20 @@ export function RealTimeActionPage() {
                     {specialMsg || (canSubmit ? t('discountReady') : t('discountResultEmpty'))}
                   </Text>
                 </div>
+                <Button variant="primary" size="large" onClick={sendSpecial} disabled={!canSubmit}>
+                  <span
+                    style={{
+                      display: 'inline-block',
+                      padding: '4px 12px',
+                      fontSize: '15px',
+                      fontWeight: 700,
+                      letterSpacing: '0.04em',
+                      textTransform: 'uppercase',
+                    }}
+                  >
+                    {t('putInFront')}
+                  </span>
+                </Button>
               </div>
           </BlockStack>
         </Section></div>

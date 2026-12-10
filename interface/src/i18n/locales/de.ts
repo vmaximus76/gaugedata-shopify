@@ -89,7 +89,7 @@ export default {
   "offerPlaceholder": "48-Stunden-Sale — alle Snowboards",
   "discountLabel": "Rabatt (optional)",
   "discountPlaceholder": "15 % Rabatt",
-  "putInFront": "Vor die Besucher bringen",
+  "putInFront": "Rabatt erstellen",
   "sending": "Wird gesendet …",
   "specialSent": "Gesendet. Deine Besucher sehen das.",
   "couldNotSend": "Konnte nicht gesendet werden — erneut versuchen",

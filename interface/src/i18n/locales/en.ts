@@ -196,7 +196,7 @@ export default {
   previewLabel: 'What visitors will see',
   previewHeadline: 'Your sale name',
   previewCode: 'YOURCODE',
-  putInFront: 'Create the discount',
+  putInFront: 'Create discount',
   discountResultEmpty: 'Nothing created yet. Finish the numbered steps, then hit Create.',
   discountReady: 'All set. Check the preview, then hit Create.',
   sending: 'Sending…',

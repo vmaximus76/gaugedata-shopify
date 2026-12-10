@@ -89,7 +89,7 @@ export default {
   "offerPlaceholder": "48-uurs sale — alle snowboards",
   "discountLabel": "Korting (optioneel)",
   "discountPlaceholder": "15% korting",
-  "putInFront": "Voor de bezoekers zetten",
+  "putInFront": "Korting maken",
   "sending": "Verzenden …",
   "specialSent": "Verzonden. Je bezoekers zien dit.",
   "couldNotSend": "Verzenden mislukt — probeer opnieuw",

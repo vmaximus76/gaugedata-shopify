@@ -89,7 +89,7 @@ export default {
   "offerPlaceholder": "Promoção 48 h — todos os snowboards",
   "discountLabel": "Desconto (opcional)",
   "discountPlaceholder": "15% de desconto",
-  "putInFront": "Colocar à frente dos visitantes",
+  "putInFront": "Criar desconto",
   "sending": "A enviar …",
   "specialSent": "Enviado. Os seus visitantes vão ver isto.",
   "couldNotSend": "Não foi possível enviar — tente novamente",
