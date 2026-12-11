@@ -46,7 +46,7 @@ html, body, #root {
 /* Header row: brand logo + tagline. Fixed sizes overlapped and crowded the
    edges on phone widths, so both scale down smoothly instead of clipping. */
 .gd-header {
-  --gd-logo-h: clamp(20px, 7vw, 32px);
+  --gd-logo-h: clamp(24px, 8.4vw, 38.4px);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -59,7 +59,7 @@ html, body, #root {
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-weight: 600;
   font-size: clamp(14px, 2.6vw, 18px);
-  line-height: 1.2;
+  line-height: calc(1.2em - 1px);
   letter-spacing: -0.01em;
   max-width: 520px;
   text-align: right;
