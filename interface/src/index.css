@@ -46,8 +46,9 @@ html, body, #root {
 /* Header row: brand logo + tagline. Fixed sizes overlapped and crowded the
    edges on phone widths, so both scale down smoothly instead of clipping. */
 .gd-header {
+  --gd-logo-h: clamp(20px, 7vw, 32px);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: clamp(12px, 4vw, 24px);
   margin-bottom: 14px;
@@ -62,10 +63,12 @@ html, body, #root {
   letter-spacing: -0.01em;
   max-width: 520px;
   text-align: right;
+  /* Sit the last line on the logo's baseline, not the bottom of its descender. */
+  padding-bottom: calc(var(--gd-logo-h) * 0.23 - 4px);
 }
 
 .gd-logo {
-  height: clamp(20px, 7vw, 32px);
+  height: var(--gd-logo-h);
   width: auto;
   flex: 0 0 auto;
 }
