@@ -194,7 +194,7 @@ export default {
   step4Title: 'How long does it run?',
   step4Hint: 'It ends on its own when the time is up.',
   previewLabel: 'What visitors will see',
-  previewHeadline: 'Your sale name',
+  previewHeadline: 'DISCOUNT',
   previewCode: 'YOURCODE',
   putInFront: 'Create discount',
   discountResultEmpty: 'Nothing created yet. Finish the numbered steps, then hit Create.',
