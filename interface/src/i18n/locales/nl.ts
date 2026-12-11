@@ -159,7 +159,7 @@ export default {
   "tourRtaLogBody": "Elke actie — van jou of van Scout — met het waarom en wanneer.",
   "taglineAccent": "Realtime gegevens",
   "taglineLine1": "uit je winkel",
-  "taglineLine2": "— en wat je ermee doet.",
+  "taglineLine2": "en wat je ermee doet.",
   "navPlan": "Prijzen",
   "statPageViews": "Paginaweergaven",
   "sameVisitor": "Zelfde bezoeker",

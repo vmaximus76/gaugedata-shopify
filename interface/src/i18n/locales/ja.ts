@@ -159,7 +159,7 @@ export default {
   "tourRtaLogBody": "あなたとスカウトによるすべての操作を、理由と時刻とともに記録します。",
   "taglineAccent": "リアルタイムデータ",
   "taglineLine1": "あなたのストアから",
-  "taglineLine2": "— そして何をすべきか。",
+  "taglineLine2": "そして何をすべきか。",
   "navPlan": "料金",
   "statPageViews": "ページビュー",
   "sameVisitor": "同じ来訪者",

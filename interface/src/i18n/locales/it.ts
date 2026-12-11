@@ -159,7 +159,7 @@ export default {
   "tourRtaLogBody": "Ogni azione — tua o di Scout — con il perché e il quando.",
   "taglineAccent": "Dati in tempo reale",
   "taglineLine1": "dal tuo negozio",
-  "taglineLine2": "— e cosa farci.",
+  "taglineLine2": "e cosa farci.",
   "navPlan": "Prezzi",
   "statPageViews": "Pagine viste",
   "sameVisitor": "Stesso visitatore",
