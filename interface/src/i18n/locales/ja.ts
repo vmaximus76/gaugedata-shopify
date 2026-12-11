@@ -157,7 +157,7 @@ export default {
   "tourRtaRefreshBody": "サイトマップ上ですべての商品ページを更新済みにし、Google と Bing が次回の巡回で再確認して、現在の価格と在庫を表示できるようにします。",
   "tourRtaLogTitle": "最近の操作",
   "tourRtaLogBody": "あなたとスカウトによるすべての操作を、理由と時刻とともに記録します。",
-  "taglineAccent": "リアルタイムデータ",
+  "taglineAccent": "ライブデータ",
   "taglineLine1": "あなたのストアから",
   "taglineLine2": "そして何をすべきか。",
   "navPlan": "料金",

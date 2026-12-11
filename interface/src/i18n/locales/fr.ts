@@ -157,7 +157,7 @@ export default {
   "tourRtaRefreshBody": "Marque chaque page produit comme mise à jour dans votre sitemap, pour que Google et Bing les revérifient à leur prochain passage et affichent vos prix et stocks actuels.",
   "tourRtaLogTitle": "Actions récentes",
   "tourRtaLogBody": "Chaque action — la vôtre ou celle de Scout — avec le pourquoi et le quand.",
-  "taglineAccent": "Données en temps réel",
+  "taglineAccent": "Données en direct",
   "taglineLine1": "de votre boutique",
   "taglineLine2": "et quoi en faire.",
   "navPlan": "Tarifs",

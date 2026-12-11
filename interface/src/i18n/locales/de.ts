@@ -157,7 +157,7 @@ export default {
   "tourRtaRefreshBody": "Markiert jede Produktseite in deiner Sitemap als aktualisiert, damit Google und Bing sie beim nächsten Besuch neu prüfen und deine aktuellen Preise und Bestände zeigen.",
   "tourRtaLogTitle": "Letzte Aktionen",
   "tourRtaLogBody": "Jede Aktion — von dir oder von Scout — mit Grund und Zeitpunkt.",
-  "taglineAccent": "Echtzeitdaten",
+  "taglineAccent": "Live-Daten",
   "taglineLine1": "aus deinem Shop",
   "taglineLine2": "und was damit zu tun ist.",
   "navPlan": "Preise",

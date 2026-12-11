@@ -37,8 +37,8 @@ export default {
   tourRtaLogBody: 'Every action taken — by you or by Scout — with why and when.',
 
   // --- shell -------------------------------------------------------------
-  subtitle: 'Real-time data from your store, and what to do with it.',
-  taglineAccent: 'Real-time data',
+  subtitle: 'Live data from your store, and what to do with it.',
+  taglineAccent: 'Live data',
   taglineLine1: 'from your store',
   taglineLine2: 'and what to do with it.',
   navNow: 'Now',

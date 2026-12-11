@@ -157,7 +157,7 @@ export default {
   "tourRtaRefreshBody": "Markeert elke productpagina als bijgewerkt in je sitemap, zodat Google en Bing ze bij hun volgende bezoek opnieuw bekijken en je actuele prijzen en voorraad tonen.",
   "tourRtaLogTitle": "Recente acties",
   "tourRtaLogBody": "Elke actie — van jou of van Scout — met het waarom en wanneer.",
-  "taglineAccent": "Realtime gegevens",
+  "taglineAccent": "Live gegevens",
   "taglineLine1": "uit je winkel",
   "taglineLine2": "en wat je ermee doet.",
   "navPlan": "Prijzen",

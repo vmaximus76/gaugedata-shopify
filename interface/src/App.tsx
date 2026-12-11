@@ -146,7 +146,16 @@ export default function App() {
           <p className="gd-tagline" style={{ color: C.blue }}>
             <span style={{ color: C.purple }}>{t('taglineAccent')}</span> {t('taglineLine1')}
             <br />
-            {t('taglineLine2')}
+            {(() => {
+              const [first, ...rest] = t('taglineLine2').split(' ');
+              return rest.length ? (
+                <>
+                  {first} <span style={{ color: C.purple }}>{rest.join(' ')}</span>
+                </>
+              ) : (
+                <span style={{ color: C.purple }}>{first}</span>
+              );
+            })()}
           </p>
           <img src={logoUrl} alt="GaugeData" className="gd-logo" />
         </div>
