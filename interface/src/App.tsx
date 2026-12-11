@@ -144,7 +144,9 @@ export default function App() {
           <Page>
         <div className="gd-header">
           <p className="gd-tagline" style={{ color: C.blue }}>
-            <span style={{ color: C.purple }}>{t('taglineAccent')}</span> {t('taglineLine1')} {t('taglineLine2')}
+            <span style={{ color: C.purple }}>{t('taglineAccent')}</span> {t('taglineLine1')}
+            <br />
+            {t('taglineLine2')}
           </p>
           <img src={logoUrl} alt="GaugeData" className="gd-logo" />
         </div>
