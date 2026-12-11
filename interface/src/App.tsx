@@ -143,6 +143,7 @@ export default function App() {
 
           <Page>
         <div className="gd-header">
+          <img src={logoUrl} alt="GaugeData" className="gd-logo" />
           <p className="gd-tagline" style={{ color: C.blue }}>
             <span style={{ color: C.purple }}>{t('taglineAccent')}</span> {t('taglineLine1')}
             <br />
@@ -157,7 +158,6 @@ export default function App() {
               );
             })()}
           </p>
-          <img src={logoUrl} alt="GaugeData" className="gd-logo" />
         </div>
 
         {metrics.mode === 'preview' && (
