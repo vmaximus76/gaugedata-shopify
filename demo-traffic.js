@@ -49,15 +49,24 @@ let sent = 0;
 const pv = (path, src) => `PAGE_VIEW:${path.slice(0, 21)}|${src}`;
 
 let failed = 0;
+let rejection = '';
 async function send(vid, kind) {
   if (!token) return;
   try {
-    await fetch(ENDPOINT + '/', {
+    const res = await fetch(ENDPOINT + '/', {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain', 'X-Gauge-Shop-Token': token },
       body: `${vid}|${kind}`.slice(0, 240),
     });
-    sent++;
+    if (res.ok) {
+      sent++;
+    } else {
+      failed++;
+      if (!rejection) {
+        rejection = `${res.status} ${(await res.text().catch(() => '')).slice(0, 160)}`;
+        console.error(`\nThe server is rejecting events: ${rejection}`);
+      }
+    }
   } catch {
     failed++;
   }
