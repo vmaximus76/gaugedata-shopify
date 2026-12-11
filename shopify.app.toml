@@ -1,4 +1,4 @@
-name = "GaugeData"
+name = "GaugeData Live Analytics"
 client_id = "d23a1b3dd2b4376e14272dd148ee6485"
 application_url = "https://api.gaugedata.app/entry"
 embedded = true
